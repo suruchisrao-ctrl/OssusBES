@@ -7,31 +7,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#ffffff;--bg2:#f7f7f5;--bg3:#f0efeb;
-  --text:#1a1a1a;--text2:#6b6b6b;--text3:#9a9a9a;
-  --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);
-  --green:#1D9E75;--green-bg:#e1f5ee;
-  --amber:#BA7517;--amber-bg:#faeeda;
-  --red:#A32D2D;--red-bg:#fcebeb;
-  --blue:#185FA5;--blue-bg:#e6f1fb;
-  --purple:#534AB7;
-  --radius:8px;--radius-lg:12px;
-  --shadow:0 1px 4px rgba(0,0,0,0.07);
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
-    --text:#f2f2f7;--text2:#aeaeb2;--text3:#636366;
-    --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.18);
-    --green:#5DCAA5;--green-bg:rgba(29,158,117,0.15);
-    --amber:#EF9F27;--amber-bg:rgba(186,117,23,0.15);
-    --red:#F09595;--red-bg:rgba(163,45,45,0.15);
-    --blue:#85B7EB;--blue-bg:rgba(24,95,165,0.15);
-  }
-}
+:root{--bg:#fff;--bg2:#f7f7f5;--bg3:#f0efeb;--text:#1a1a1a;--text2:#6b6b6b;--text3:#9a9a9a;--border:rgba(0,0,0,.1);--border2:rgba(0,0,0,.18);--green:#1D9E75;--green-bg:#e1f5ee;--amber:#BA7517;--amber-bg:#faeeda;--red:#A32D2D;--red-bg:#fcebeb;--blue:#185FA5;--radius:8px;--radius-lg:12px;--shadow:0 1px 4px rgba(0,0,0,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;--text:#f2f2f7;--text2:#aeaeb2;--text3:#636366;--border:rgba(255,255,255,.1);--border2:rgba(255,255,255,.18);--green:#5DCAA5;--green-bg:rgba(29,158,117,.15);--amber:#EF9F27;--amber-bg:rgba(186,117,23,.15);--red:#F09595;--red-bg:rgba(163,45,45,.15)}}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;font-size:14px}
-
 .app{max-width:1200px;margin:0 auto;padding:0 16px 60px}
 header{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;margin:0 -16px;padding:0 16px}
 .header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
@@ -45,8 +23,6 @@ header{background:var(--bg);border-bottom:1px solid var(--border);position:stick
 #sync-status.err{color:var(--red);border-color:var(--red);background:var(--red-bg)}
 #sync-status.loading{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
 #clock{font-size:11px;color:var(--text3);white-space:nowrap}
-
-/* SETUP BANNER */
 #setup-banner{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin:20px 0;box-shadow:var(--shadow)}
 #setup-banner.hidden{display:none}
 .setup-title{font-size:16px;font-weight:700;margin-bottom:6px}
@@ -59,35 +35,23 @@ header{background:var(--bg);border-bottom:1px solid var(--border);position:stick
 .url-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .url-row input{flex:1;min-width:200px;font-size:13px;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-family:inherit}
 .url-row input:focus{outline:none;border-color:var(--text);background:var(--bg)}
-
-/* SITE TABS */
 .site-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:20px;margin-top:4px}
-.site-tab{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:all .15s;display:flex;align-items:center;gap:7px}
+.site-tab{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:all .15s}
 .site-tab.active{color:var(--text);border-bottom-color:var(--text)}
 .site-tab:hover:not(.active){color:var(--text)}
 .site-panel{display:none}.site-panel.active{display:block}
-
-/* SUBTABS */
-.subtabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:16px}
-.subtab{padding:8px 18px;font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:all .12s;display:flex;align-items:center;gap:5px}
+.subtabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
+.subtab{padding:8px 18px;font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:all .12s;white-space:nowrap}
 .subtab.active{color:var(--text);border-bottom-color:var(--text)}
 .subtab:hover:not(.active){color:var(--text)}
 .subpanel{display:none}.subpanel.active{display:block}
-
-/* CARDS */
 .card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
 .card-title{font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:7px}
-
-/* METRICS */
 .metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-bottom:16px}
 .metric{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
 .metric-label{font-size:11px;color:var(--text2);margin-bottom:5px;font-weight:500}
 .metric-value{font-size:22px;font-weight:700;line-height:1}
-.metric-value.green{color:var(--green)}
-.metric-value.amber{color:var(--amber)}
-.metric-value.sm{font-size:16px}
-
-/* FORM */
+.metric-value.green{color:var(--green)}.metric-value.amber{color:var(--amber)}.metric-value.sm{font-size:16px}
 .section-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0 0 10px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:14px}
 .form-group{display:flex;flex-direction:column;gap:5px}
@@ -99,19 +63,13 @@ select option{background:var(--bg);color:var(--text)}
 .divider{border:none;border-top:1px solid var(--border);margin:14px 0}
 .new-opt-row{display:flex;gap:6px;margin-top:6px;align-items:center}
 .new-opt-row input{flex:1;font-size:12px;padding:6px 9px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:inherit}
-
-/* BUTTONS */
 .btn{padding:8px 16px;font-size:12px;font-weight:600;border:1px solid var(--border2);border-radius:var(--radius);cursor:pointer;background:var(--bg);color:var(--text);transition:all .12s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-family:inherit;line-height:1}
-.btn:hover{background:var(--bg2)}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn.primary:hover{opacity:.85}
+.btn:hover{background:var(--bg2)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}.btn.primary:hover{opacity:.85}
 .btn.sm{padding:5px 10px;font-size:11px}
-.btn.danger{color:var(--red);border-color:transparent}
-.btn.danger:hover{background:var(--red-bg)}
+.btn.ghost{border-color:var(--green);color:var(--green);background:var(--green-bg)}.btn.ghost:hover{opacity:.85}
+.btn.danger{color:var(--red);border-color:transparent}.btn.danger:hover{background:var(--red-bg)}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-
-/* UPLOAD */
 .upload-zone{border:1.5px dashed var(--border2);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:all .15s;color:var(--text2);font-size:12px;line-height:1.6}
 .upload-zone:hover{background:var(--bg2)}
 .img-previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -120,8 +78,6 @@ select option{background:var(--bg);color:var(--text)}
 .img-thumb:hover img{opacity:.75}
 .img-thumb .del{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.65);color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .img-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:9px;padding:2px 4px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-
-/* TABLE */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .runs-table{width:100%;border-collapse:collapse;font-size:12px;min-width:860px}
 .runs-table th{text-align:left;font-size:10px;font-weight:700;color:var(--text3);padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap;letter-spacing:.05em;text-transform:uppercase}
@@ -129,21 +85,13 @@ select option{background:var(--bg);color:var(--text)}
 .runs-table tr:last-child td{border-bottom:none}
 .runs-table tr:hover td{background:var(--bg2)}
 .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700}
-.badge.green{background:var(--green-bg);color:var(--green)}
-.badge.amber{background:var(--amber-bg);color:var(--amber)}
-.badge.red{background:var(--red-bg);color:var(--red)}
-.badge.gray{background:var(--bg3);color:var(--text2)}
+.badge.green{background:var(--green-bg);color:var(--green)}.badge.amber{background:var(--amber-bg);color:var(--amber)}.badge.red{background:var(--red-bg);color:var(--red)}.badge.gray{background:var(--bg3);color:var(--text2)}
 .thumb-sm{width:36px;height:36px;border-radius:5px;object-fit:cover;border:1px solid var(--border);cursor:pointer;transition:opacity .12s}
-.thumb-sm:hover{opacity:.75}
-.thumb-row{display:flex;gap:4px;flex-wrap:wrap}
+.thumb-sm:hover{opacity:.75}.thumb-row{display:flex;gap:4px;flex-wrap:wrap}
 .empty-state{text-align:center;padding:40px 20px;color:var(--text3);font-size:13px}
-
-/* FILTERS */
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .filter-row input,.filter-row select{font-size:12px;padding:6px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:inherit}
 .filter-row input{flex:1;min-width:140px}
-
-/* CHARTS */
 .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px}
 .chart-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow)}
 .chart-label{font-size:10px;font-weight:700;color:var(--text3);margin-bottom:12px;letter-spacing:.05em;text-transform:uppercase}
@@ -151,317 +99,179 @@ select option{background:var(--bg);color:var(--text)}
 .chart-legend span{display:flex;align-items:center;gap:4px}
 .leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
 .explorer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-
-/* LIGHTBOX */
+/* Compare tab */
+.compare-selectors{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+.compare-selectors .form-group{flex:1;min-width:170px}
+.run-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;border:1.5px solid;margin:3px}
+.run-pills{margin-bottom:12px;min-height:24px}
+.cmp-chart-wrap{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.cmp-chart-title{font-size:10px;font-weight:700;color:var(--text3);margin-bottom:12px;letter-spacing:.05em;text-transform:uppercase}
+.param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.param-mini{background:var(--bg2);border-radius:var(--radius);padding:12px 14px}
+.param-mini-title{font-size:10px;font-weight:700;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+/* Lightbox + Toast */
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;flex-direction:column;gap:14px}
 #lightbox img{max-width:92vw;max-height:82vh;border-radius:10px;object-fit:contain}
 #lightbox-caption{color:rgba(255,255,255,.6);font-size:12px;background:rgba(255,255,255,.1);padding:5px 14px;border-radius:20px}
 #lb-close{position:fixed;top:16px;right:20px;color:#fff;font-size:30px;cursor:pointer;background:none;border:none;line-height:1;opacity:.7}
 #lb-close:hover{opacity:1}
-
-/* TOAST */
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:24px;font-size:13px;font-weight:500;transition:transform .25s;z-index:300;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 #toast.show{transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red)}
-
-/* SPINNER */
 .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;border-radius:50%;animation:rot .55s linear infinite;vertical-align:middle}
 @keyframes rot{to{transform:rotate(360deg)}}
-
-@media(max-width:600px){
-  .form-grid{grid-template-columns:1fr 1fr}
-  .metric-row{grid-template-columns:repeat(3,1fr)}
-  .chart-grid{grid-template-columns:1fr}
-  .logo-sub{display:none}
-  #clock{display:none}
-}
-@media(max-width:400px){
-  .form-grid{grid-template-columns:1fr}
-  .metric-row{grid-template-columns:1fr 1fr}
-}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr 1fr}.metric-row{grid-template-columns:repeat(3,1fr)}.chart-grid{grid-template-columns:1fr}.logo-sub{display:none}}
+@media(max-width:400px){.form-grid{grid-template-columns:1fr}.metric-row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-
 <div id="lightbox" onclick="closeLB()">
-  <button id="lb-close" onclick="closeLB()">×</button>
+  <button id="lb-close" onclick="closeLB()">x</button>
   <img id="lb-img" src="" alt="">
-  <div id="lb-cap"></div>
+  <div id="lightbox-caption"></div>
 </div>
 <div id="toast"></div>
-
 <header>
   <div class="header-inner">
     <div class="logo">
-      <div class="logo-mark">
-        <svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 1.9L13.2 6 8 9.1 2.8 6 8 2.9zM2 7.1L7.5 10v3.7L2 10.8V7.1zm7 6.6V10l5.5-2.9v3.7L9 13.7z"/></svg>
-      </div>
-      <div>
-        <div class="logo-name">Ossus BES</div>
-        <div class="logo-sub">Operations Dashboard</div>
-      </div>
+      <div class="logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 1.9L13.2 6 8 9.1 2.8 6 8 2.9zM2 7.1L7.5 10v3.7L2 10.8V7.1zm7 6.6V10l5.5-2.9v3.7L9 13.7z"/></svg></div>
+      <div><div class="logo-name">Ossus BES</div><div class="logo-sub">Operations Dashboard</div></div>
     </div>
     <div style="display:flex;align-items:center;gap:10px">
-      <div id="sync-status">● Not connected</div>
+      <div id="sync-status">Not connected</div>
       <div id="clock"></div>
     </div>
   </div>
 </header>
-
 <div class="app">
-
-<!-- SETUP BANNER -->
 <div id="setup-banner">
-  <div class="setup-title">👋 Connect Google Sheets — one-time setup</div>
-  <div class="setup-sub">Takes about 5 minutes. You only do this once. After setup, all runs are saved to your Google Sheet automatically from any device.</div>
+  <div class="setup-title">Connect Google Sheets - one-time setup</div>
+  <div class="setup-sub">Takes about 5 minutes. After setup, all runs save to your Sheet from any device.</div>
   <ol class="steps">
-    <li>Open <strong><a href="https://sheets.new" target="_blank">sheets.new</a></strong> to create a new Google Sheet. Rename it to <strong>Ossus BES</strong>.</li>
-    <li>In the Sheet, click <strong>Extensions → Apps Script</strong>. A new tab opens with a code editor.</li>
-    <li>Delete everything in the editor. Paste the entire contents of <code>ossus_apps_script.js</code> (the other file you downloaded). Click <strong>💾 Save</strong>.</li>
-    <li>Click <strong>Deploy → New deployment</strong>. Set type to <strong>Web app</strong>. Set "Who has access" to <strong>Anyone</strong>. Click <strong>Deploy</strong>. Authorise when prompted.</li>
-    <li>Copy the <strong>Web app URL</strong> it gives you (starts with <code>https://script.google.com/macros/s/...</code>). Paste it below.</li>
+    <li>Open <strong><a href="https://sheets.new" target="_blank">sheets.new</a></strong> and rename it <strong>Ossus BES</strong></li>
+    <li>Click <strong>Extensions &gt; Apps Script</strong>, delete existing code, paste <code>ossus_apps_script.js</code>, then Save</li>
+    <li>Click <strong>Deploy &gt; New deployment</strong>, type: Web app, access: Anyone, Deploy, then Authorise</li>
+    <li>Copy the Web app URL and paste below</li>
   </ol>
   <div class="url-row">
-    <input type="text" id="script-url-input" placeholder="https://script.google.com/macros/s/…/exec">
-    <button class="btn primary" onclick="connectSheet()">Connect ✓</button>
+    <input type="text" id="script-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+    <button class="btn primary" onclick="connectSheet()">Connect</button>
     <button class="btn" onclick="skipSetup()">Skip for now</button>
   </div>
 </div>
-
 <div class="site-tabs">
-  <div class="site-tab active" onclick="switchSite('eternis')">🏭 Eternis</div>
-  <div class="site-tab" onclick="switchSite('sayaji')">🏭 Sayaji</div>
+  <div class="site-tab active" onclick="switchSite('eternis')">Eternis</div>
+  <div class="site-tab" onclick="switchSite('sayaji')">Sayaji</div>
 </div>
-
 <div id="eternis" class="site-panel active"></div>
 <div id="sayaji" class="site-panel"></div>
-
-</div><!-- /app -->
+</div>
 
 <script>
-// ── CONFIG ────────────────────────────────────────────────
-const CFG_KEY = 'ossus_script_url';
-let scriptUrl = '';
-
-function loadConfig() {
-  scriptUrl = localStorage.getItem(CFG_KEY) || '';
-  if (scriptUrl) {
-    document.getElementById('setup-banner').classList.add('hidden');
-    setSyncStatus('loading', '● Loading…');
-    loadAllRuns();
-  }
+const CFG_KEY='ossus_script_url';
+let scriptUrl='';
+function loadConfig(){
+  scriptUrl=localStorage.getItem(CFG_KEY)||'';
+  if(scriptUrl){document.getElementById('setup-banner').classList.add('hidden');setSyncStatus('loading','Loading...');loadAllRuns();}
 }
-
-function connectSheet() {
-  const val = document.getElementById('script-url-input').value.trim();
-  if (!val.startsWith('https://script.google.com')) {
-    toast('Paste a valid Apps Script URL', true); return;
-  }
-  scriptUrl = val;
-  localStorage.setItem(CFG_KEY, scriptUrl);
-  document.getElementById('setup-banner').classList.add('hidden');
-  setSyncStatus('loading', '● Connecting…');
-  loadAllRuns();
+function connectSheet(){
+  const val=document.getElementById('script-url-input').value.trim();
+  if(!val.startsWith('https://script.google.com')){toast('Paste a valid Apps Script URL',true);return;}
+  scriptUrl=val;localStorage.setItem(CFG_KEY,scriptUrl);
+  document.getElementById('setup-banner').classList.add('hidden');setSyncStatus('loading','Connecting...');loadAllRuns();
 }
+function skipSetup(){document.getElementById('setup-banner').classList.add('hidden');setSyncStatus('','Offline');toast('Running offline - data will reset on refresh');}
+function setSyncStatus(cls,text){const el=document.getElementById('sync-status');el.className=cls;el.textContent=text;}
 
-function skipSetup() {
-  document.getElementById('setup-banner').classList.add('hidden');
-  setSyncStatus('', '● Offline');
-  toast('Running offline — data won\'t persist on refresh');
-}
-
-function setSyncStatus(cls, text) {
-  const el = document.getElementById('sync-status');
-  el.className = cls;
-  el.textContent = text;
-}
-
-// ── SITE CONFIG ───────────────────────────────────────────
-const SITES = ['eternis', 'sayaji'];
-const store = { eternis: [], sayaji: [] };
-const chartRefs = {};
-
-const SITE_CFG = {
-  eternis: {
-    reactorLabel: 'T20', reactorPH: 'T20-1, T20-A…',
-    electrolyteLabel: 'LTDS', electrolyteOpts: ['LTDS'],
-    feedstockOpts: ['Yeast water', 'Vinasse', 'Distillery effluent', 'Dairy effluent']
-  },
-  sayaji: {
-    reactorLabel: 'SDR', reactorPH: 'Graphite, Carbon cloth…',
-    electrolyteLabel: 'CSL type',
-    electrolyteOpts: ['CSL', 'Fermented CSL', 'Fermented CSL pH adjusted', 'CSL conductivity adjusted'],
-    feedstockOpts: ['Yeast water', 'Vinasse', 'Distillery effluent', 'Dairy effluent']
-  }
+const SITES=['eternis','sayaji'];
+const store={eternis:[],sayaji:[]};
+const chartRefs={};
+const SITE_CFG={
+  eternis:{reactorLabel:'T20',reactorPH:'T20-1, T20-A...',electrolyteLabel:'LTDS',electrolyteOpts:['LTDS'],feedstockOpts:['Yeast water','Vinasse','Distillery effluent','Dairy effluent']},
+  sayaji:{reactorLabel:'SDR',reactorPH:'Graphite, Carbon cloth...',electrolyteLabel:'CSL type',electrolyteOpts:['CSL','Fermented CSL','Fermented CSL pH adjusted','CSL conductivity adjusted'],feedstockOpts:['Yeast water','Vinasse','Distillery effluent','Dairy effluent']}
 };
-
-const PARAMS = [
-  { key: 'Voltage',     label: 'Voltage',      unit: 'V',       color: '#EF9F27', store: 'volt' },
-  { key: 'Current',     label: 'Current',       unit: 'A',       color: '#D85A30', store: 'curr' },
-  { key: 'H2pct',       label: 'H₂ %',          unit: '%',       color: '#1D9E75', store: 'h2'   },
-  { key: 'CO2pct',      label: 'CO₂ %',         unit: '%',       color: '#378ADD', store: 'co2'  },
-  { key: 'ProductionL', label: 'Production (L)', unit: 'L',       color: '#534AB7', store: 'pvol' },
-  { key: 'pH',          label: 'pH',             unit: '',        color: '#D4537E', store: 'ph'   },
-  { key: 'Conductivity',label: 'Conductivity',   unit: ' mS/cm', color: '#639922', store: 'cond' },
-  { key: 'Pressure',    label: 'Pressure',       unit: ' bar',   color: '#888780', store: 'pres' },
-  { key: 'Trigger',     label: 'Trigger',        unit: '',        color: '#BA7517', store: 'trig' }
+const PARAMS=[
+  {key:'H2pct',label:'H2 %',unit:'%',color:'#1D9E75',store:'h2'},
+  {key:'CO2pct',label:'CO2 %',unit:'%',color:'#378ADD',store:'co2'},
+  {key:'ProductionL',label:'Production',unit:'L',color:'#534AB7',store:'pvol'},
+  {key:'Voltage',label:'Voltage',unit:'V',color:'#EF9F27',store:'volt'},
+  {key:'Current',label:'Current',unit:'A',color:'#D85A30',store:'curr'},
+  {key:'pH',label:'pH',unit:'',color:'#D4537E',store:'ph'},
+  {key:'Conductivity',label:'Conductivity',unit:'mS/cm',color:'#639922',store:'cond'},
+  {key:'Pressure',label:'Pressure',unit:'bar',color:'#888780',store:'pres'},
+  {key:'Trigger',label:'Trigger',unit:'',color:'#BA7517',store:'trig'}
 ];
+const RUN_COLORS=['#1D9E75','#D85A30','#534AB7','#EF9F27','#D4537E','#378ADD','#BA7517','#639922'];
 
-// ── API ───────────────────────────────────────────────────
-async function apiFetch(params) {
-  if (!scriptUrl) return null;
-  const url = scriptUrl + '?' + new URLSearchParams(params);
-  const r = await fetch(url);
-  return r.json();
-}
+async function apiFetch(params){if(!scriptUrl)return null;const r=await fetch(scriptUrl+'?'+new URLSearchParams(params));return r.json();}
+async function apiPost(body){if(!scriptUrl)return null;const r=await fetch(scriptUrl,{method:'POST',body:JSON.stringify(body)});return r.json();}
 
-async function apiPost(body) {
-  if (!scriptUrl) return null;
-  const r = await fetch(scriptUrl, {
-    method: 'POST',
-    body: JSON.stringify(body)
-  });
-  return r.json();
-}
-
-async function loadAllRuns() {
-  for (const site of SITES) {
-    try {
-      const data = await apiFetch({ site, action: 'read' });
-      if (!data || data.error) { setSyncStatus('err', '● Error loading'); return; }
-      store[site] = (data.runs || []).map(mapRowToRun);
-      renderTable(site); updateMetrics(site); refreshFeedFilter(site);
-    } catch (e) { setSyncStatus('err', '● Connection failed'); return; }
+async function loadAllRuns(){
+  for(const site of SITES){
+    try{
+      const data=await apiFetch({site,action:'read'});
+      if(!data||data.error){setSyncStatus('err','Error loading');return;}
+      store[site]=(data.runs||[]).map(mapRow);
+      renderTable(site);updateMetrics(site);refreshFeedFilter(site);refreshCmpSelectors(site);
+    }catch(e){setSyncStatus('err','Connection failed');return;}
   }
-  setSyncStatus('ok', '● Google Sheets ✓');
+  setSyncStatus('ok','Google Sheets connected');
+}
+function mapRow(row){
+  return{id:row._rowId,_rowId:row._rowId,date:row.Date||'',runId:row.RunID||'-',feed:row.Feedstock||'-',sdr:row.ReactorType||'-',
+    volt:row.Voltage!=null?String(row.Voltage):'',curr:row.Current!=null?String(row.Current):'',trig:row.Trigger!=null?String(row.Trigger):'',
+    elec:row.Electrolyte||'-',elec2:row.Electrode||'-',pvol:row.ProductionL!=null?String(row.ProductionL):'',
+    h2:row.H2pct!=null?String(row.H2pct):'',co2:row.CO2pct!=null?String(row.CO2pct):'',ch4:row.CH4pct!=null?String(row.CH4pct):'',
+    ph:row.pH!=null?String(row.pH):'',cond:row.Conductivity!=null?String(row.Conductivity):'',pres:row.Pressure!=null?String(row.Pressure):'',
+    tlc:row.TLC||'Not done',notes:row.Notes||'',photos:Array.isArray(row.Photos)?row.Photos:[]};
 }
 
-function mapRowToRun(row) {
-  return {
-    id: row._rowId,
-    _rowId: row._rowId,
-    date: row.Date || '',
-    runId: row.RunID || '—',
-    feed: row.Feedstock || '—',
-    sdr: row.ReactorType || '—',
-    volt: row.Voltage != null ? String(row.Voltage) : '',
-    curr: row.Current != null ? String(row.Current) : '',
-    trig: row.Trigger != null ? String(row.Trigger) : '',
-    elec: row.Electrolyte || '—',
-    elec2: row.Electrode || '—',
-    pvol: row.ProductionL != null ? String(row.ProductionL) : '',
-    h2: row.H2pct != null ? String(row.H2pct) : '',
-    co2: row.CO2pct != null ? String(row.CO2pct) : '',
-    ch4: row.CH4pct != null ? String(row.CH4pct) : '',
-    ph: row.pH != null ? String(row.pH) : '',
-    cond: row.Conductivity != null ? String(row.Conductivity) : '',
-    pres: row.Pressure != null ? String(row.Pressure) : '',
-    tlc: row.TLC || 'Not done',
-    notes: row.Notes || '',
-    photos: Array.isArray(row.Photos) ? row.Photos : []
-  };
-}
-
-// ── HELPERS ───────────────────────────────────────────────
-const g = id => document.getElementById(id);
-const gv = id => { const el = g(id); return el ? el.value.trim() : ''; };
-
+const g=id=>document.getElementById(id);
+const gv=id=>{const el=g(id);return el?el.value.trim():'';};
 let toastTimer;
-function toast(msg, isErr = false) {
-  const el = g('toast');
-  el.textContent = msg;
-  el.className = 'show' + (isErr ? ' err' : '');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.className = '', 3000);
+function toast(msg,isErr=false){const el=g('toast');el.textContent=msg;el.className='show'+(isErr?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='',3000);}
+function openLB(src,name){g('lb-img').src=src;g('lightbox-caption').textContent=name||'';g('lightbox').style.display='flex';}
+function closeLB(){g('lightbox').style.display='none';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+function switchSite(site){SITES.forEach(s=>g(s).classList.toggle('active',s===site));document.querySelectorAll('.site-tab').forEach((t,i)=>t.classList.toggle('active',SITES[i]===site));setTimeout(()=>refreshAllCharts(site),60);}
+function switchSubtab(site,tab){
+  ['log','charts','compare'].forEach(t=>{g(`${site}-sub-${t}`).classList.toggle('active',t===tab);g(`${site}-panel-${t}`).classList.toggle('active',t===tab);});
+  if(tab==='charts')setTimeout(()=>refreshAllCharts(site),60);
+  if(tab==='compare')setTimeout(()=>renderCompare(site),60);
 }
 
-function openLB(src, name) {
-  g('lb-img').src = src; g('lb-cap').textContent = name || '';
-  g('lightbox').style.display = 'flex';
+function buildFeedSel(site){
+  const cfg=SITE_CFG[site];const opts=cfg.feedstockOpts.map(o=>`<option value="${o}">${o}</option>`).join('');
+  return `<select id="${site}-feed"><option value="">select</option>${opts}<option value="__new__">+ Add new</option></select>
+  <div class="new-opt-row" id="${site}-feed-new" style="display:none"><input type="text" id="${site}-feed-nv" placeholder="New feedstock"><button class="btn sm" onclick="addOpt('${site}','feed')">Add</button><button class="btn sm" onclick="cancelOpt('${site}','feed')">x</button></div>`;
 }
-function closeLB() { g('lightbox').style.display = 'none'; }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+function buildElecSel(site){
+  const cfg=SITE_CFG[site];const opts=cfg.electrolyteOpts.map(o=>`<option value="${o}">${o}</option>`).join('');
+  return `<select id="${site}-elec"><option value="">select</option>${opts}<option value="__new__">+ Add new</option></select>
+  <div class="new-opt-row" id="${site}-elec-new" style="display:none"><input type="text" id="${site}-elec-nv" placeholder="New type"><button class="btn sm" onclick="addOpt('${site}','elec')">Add</button><button class="btn sm" onclick="cancelOpt('${site}','elec')">x</button></div>`;
+}
+function addOpt(site,field){const val=gv(`${site}-${field}-nv`);if(!val)return;const sel=g(`${site}-${field}`);const o=document.createElement('option');o.value=val;o.textContent=val;sel.insertBefore(o,sel.querySelector('option[value="__new__"]'));sel.value=val;SITE_CFG[site][field==='feed'?'feedstockOpts':'electrolyteOpts'].push(val);g(`${site}-${field}-nv`).value='';g(`${site}-${field}-new`).style.display='none';}
+function cancelOpt(site,field){g(`${site}-${field}`).value='';g(`${site}-${field}-new`).style.display='none';}
+function watchSels(site){['feed','elec'].forEach(f=>{const sel=g(`${site}-${f}`);if(!sel)return;sel.addEventListener('change',()=>{const row=g(`${site}-${f}-new`);if(sel.value==='__new__'){row.style.display='flex';sel.value='';}else row.style.display='none';});});}
 
-function switchSite(site) {
-  SITES.forEach(s => g(s).classList.toggle('active', s === site));
-  document.querySelectorAll('.site-tab').forEach((t, i) => t.classList.toggle('active', SITES[i] === site));
-  setTimeout(() => refreshAllCharts(site), 60);
-}
-
-function switchSubtab(site, tab) {
-  ['log', 'charts'].forEach(t => {
-    g(`${site}-sub-${t}`).classList.toggle('active', t === tab);
-    g(`${site}-panel-${t}`).classList.toggle('active', t === tab);
-  });
-  if (tab === 'charts') setTimeout(() => refreshAllCharts(site), 60);
-}
-
-// ── SELECT HELPERS ────────────────────────────────────────
-function buildFeedSel(site) {
-  const cfg = SITE_CFG[site];
-  const opts = cfg.feedstockOpts.map(o => `<option value="${o}">${o}</option>`).join('');
-  return `<select id="${site}-feed"><option value="">— select —</option>${opts}<option value="__new__">+ Add new…</option></select>
-  <div class="new-opt-row" id="${site}-feed-new" style="display:none">
-    <input type="text" id="${site}-feed-nv" placeholder="New feedstock name">
-    <button class="btn sm" onclick="addOpt('${site}','feed')">Add</button>
-    <button class="btn sm" onclick="cancelOpt('${site}','feed')">✕</button>
-  </div>`;
-}
-function buildElecSel(site) {
-  const cfg = SITE_CFG[site];
-  const opts = cfg.electrolyteOpts.map(o => `<option value="${o}">${o}</option>`).join('');
-  return `<select id="${site}-elec"><option value="">— select —</option>${opts}<option value="__new__">+ Add new…</option></select>
-  <div class="new-opt-row" id="${site}-elec-new" style="display:none">
-    <input type="text" id="${site}-elec-nv" placeholder="New ${cfg.electrolyteLabel} type">
-    <button class="btn sm" onclick="addOpt('${site}','elec')">Add</button>
-    <button class="btn sm" onclick="cancelOpt('${site}','elec')">✕</button>
-  </div>`;
-}
-function addOpt(site, field) {
-  const val = gv(`${site}-${field}-nv`); if (!val) return;
-  const sel = g(`${site}-${field}`);
-  const o = document.createElement('option'); o.value = val; o.textContent = val;
-  sel.insertBefore(o, sel.querySelector('option[value="__new__"]'));
-  sel.value = val;
-  SITE_CFG[site][field === 'feed' ? 'feedstockOpts' : 'electrolyteOpts'].push(val);
-  g(`${site}-${field}-nv`).value = '';
-  g(`${site}-${field}-new`).style.display = 'none';
-}
-function cancelOpt(site, field) {
-  g(`${site}-${field}`).value = '';
-  g(`${site}-${field}-new`).style.display = 'none';
-}
-function watchSels(site) {
-  ['feed', 'elec'].forEach(f => {
-    const sel = g(`${site}-${f}`); if (!sel) return;
-    sel.addEventListener('change', () => {
-      const row = g(`${site}-${f}-new`);
-      if (sel.value === '__new__') { row.style.display = 'flex'; sel.value = ''; }
-      else row.style.display = 'none';
-    });
-  });
-}
-
-// ── BUILD PANEL ───────────────────────────────────────────
-function buildPanel(site) {
-  const cfg = SITE_CFG[site];
-  const pOpts = PARAMS.map(p => `<option value="${p.key}">${p.label}</option>`).join('');
-  g(site).innerHTML = `
+function buildPanel(site){
+  const cfg=SITE_CFG[site];
+  const pOpts=PARAMS.map(p=>`<option value="${p.key}">${p.label}</option>`).join('');
+  g(site).innerHTML=`
   <div class="metric-row">
     <div class="metric"><div class="metric-label">Total runs</div><div class="metric-value" id="${site}-m-runs">0</div></div>
-    <div class="metric"><div class="metric-label">Avg H₂ %</div><div class="metric-value green" id="${site}-m-h2">—</div></div>
-    <div class="metric"><div class="metric-label">Avg voltage</div><div class="metric-value amber" id="${site}-m-volt">—</div></div>
-    <div class="metric"><div class="metric-label">Total production</div><div class="metric-value sm" id="${site}-m-prod">—</div></div>
-    <div class="metric"><div class="metric-label">Last trigger</div><div class="metric-value sm" id="${site}-m-trig">—</div></div>
+    <div class="metric"><div class="metric-label">Avg H2 %</div><div class="metric-value green" id="${site}-m-h2">-</div></div>
+    <div class="metric"><div class="metric-label">Avg voltage</div><div class="metric-value amber" id="${site}-m-volt">-</div></div>
+    <div class="metric"><div class="metric-label">Total production</div><div class="metric-value sm" id="${site}-m-prod">-</div></div>
+    <div class="metric"><div class="metric-label">Last trigger</div><div class="metric-value sm" id="${site}-m-trig">-</div></div>
   </div>
-
   <div class="card">
-    <div class="card-title">📋 Log a new run</div>
+    <div class="card-title">Log a new run <span style="font-size:11px;color:var(--text3);font-weight:400">- save each reactor separately on the same date</span></div>
     <div class="section-label">Run info</div>
     <div class="form-grid">
-      <div class="form-group"><label>Run ID / label</label><input type="text" id="${site}-runid" placeholder="Run 12, Batch 3…"></div>
+      <div class="form-group"><label>Run ID / label</label><input type="text" id="${site}-runid" placeholder="Run 12..."></div>
       <div class="form-group"><label>Date</label><input type="date" id="${site}-date"></div>
-      <div class="form-group"><label>Feedstock / substrate</label>${buildFeedSel(site)}</div>
+      <div class="form-group"><label>Feedstock</label>${buildFeedSel(site)}</div>
       <div class="form-group"><label>${cfg.reactorLabel} type</label><input type="text" id="${site}-sdr" placeholder="${cfg.reactorPH}"></div>
     </div>
     <hr class="divider">
@@ -471,434 +281,213 @@ function buildPanel(site) {
       <div class="form-group"><label>Current (A)</label><input type="number" step="0.01" id="${site}-curr" placeholder="40.00"></div>
       <div class="form-group"><label>Trigger</label><input type="number" id="${site}-trig" placeholder="234"></div>
       <div class="form-group"><label>${cfg.electrolyteLabel}</label>${buildElecSel(site)}</div>
-      <div class="form-group"><label>Electrode material</label><input type="text" id="${site}-elec2" placeholder="Carbon felt, SS mesh…"></div>
+      <div class="form-group"><label>Electrode material</label><input type="text" id="${site}-elec2" placeholder="Carbon felt..."></div>
     </div>
     <hr class="divider">
-    <div class="section-label">Production & gas composition</div>
+    <div class="section-label">Production and gas composition</div>
     <div class="form-grid">
       <div class="form-group"><label>Production volume (L)</label><input type="number" step="0.001" id="${site}-pvol" placeholder="355.469"></div>
-      <div class="form-group"><label>H₂ (%)</label><input type="number" step="0.001" id="${site}-h2" placeholder="54.244"></div>
-      <div class="form-group"><label>CO₂ (%)</label><input type="number" step="0.001" id="${site}-co2" placeholder="28.898"></div>
-      <div class="form-group"><label>CH₄ (%) — optional</label><input type="number" step="0.001" id="${site}-ch4" placeholder="—"></div>
+      <div class="form-group"><label>H2 (%)</label><input type="number" step="0.001" id="${site}-h2" placeholder="54.244"></div>
+      <div class="form-group"><label>CO2 (%)</label><input type="number" step="0.001" id="${site}-co2" placeholder="28.898"></div>
+      <div class="form-group"><label>CH4 (%) optional</label><input type="number" step="0.001" id="${site}-ch4" placeholder="-"></div>
     </div>
     <hr class="divider">
     <div class="section-label">Sensor readings</div>
     <div class="form-grid">
       <div class="form-group"><label>pH</label><input type="number" step="0.01" id="${site}-ph" placeholder="7.2"></div>
       <div class="form-group"><label>Conductivity (mS/cm)</label><input type="number" step="0.01" id="${site}-cond" placeholder="8.5"></div>
-      <div class="form-group"><label>TLC result</label>
-        <select id="${site}-tlc">
-          <option value="">— select —</option>
-          <option>Pass</option><option>Marginal</option><option>Fail</option><option>Not done</option>
-        </select></div>
-      <div class="form-group"><label>Pressure (bar) — optional</label><input type="number" step="0.01" id="${site}-pres" placeholder="1.05"></div>
+      <div class="form-group"><label>TLC result</label><select id="${site}-tlc"><option value="">select</option><option>Pass</option><option>Marginal</option><option>Fail</option><option>Not done</option></select></div>
+      <div class="form-group"><label>Pressure (bar) optional</label><input type="number" step="0.01" id="${site}-pres" placeholder="1.05"></div>
     </div>
     <hr class="divider">
-    <div class="section-label">Photos — TLC strip · pH meter · conductivity meter</div>
+    <div class="section-label">Photos - TLC strip, pH meter, conductivity meter</div>
     <div class="upload-zone" onclick="g('${site}-imgs').click()">
-      📷 Tap to attach photos<br>
-      <span style="font-size:11px;color:var(--text3)">Click any thumbnail to view full size</span>
+      Tap to attach photos - click thumbnail to view full size
       <input type="file" id="${site}-imgs" multiple accept="image/*" style="display:none" onchange="previewImgs('${site}')">
     </div>
     <div class="img-previews" id="${site}-previews"></div>
     <hr class="divider">
     <div class="section-label">Operator notes</div>
-    <div class="form-group"><textarea id="${site}-notes" placeholder="Observations, anomalies, maintenance actions…"></textarea></div>
+    <div class="form-group"><textarea id="${site}-notes" placeholder="Observations, anomalies, maintenance..."></textarea></div>
     <div class="btn-row">
-      <button class="btn primary" id="${site}-save-btn" onclick="saveRun('${site}')">💾 Save run</button>
+      <button class="btn primary" id="${site}-save-btn" onclick="saveRun('${site}')">Save this run</button>
+      <button class="btn ghost" onclick="saveAndAnother('${site}')">Save + log another reactor same date</button>
       <button class="btn" onclick="clearForm('${site}')">Clear</button>
     </div>
   </div>
-
   <div class="subtabs">
-    <div class="subtab active" id="${site}-sub-log" onclick="switchSubtab('${site}','log')">📋 Run log</div>
-    <div class="subtab" id="${site}-sub-charts" onclick="switchSubtab('${site}','charts')">📈 Charts</div>
+    <div class="subtab active" id="${site}-sub-log" onclick="switchSubtab('${site}','log')">Run log</div>
+    <div class="subtab" id="${site}-sub-charts" onclick="switchSubtab('${site}','charts')">Charts</div>
+    <div class="subtab" id="${site}-sub-compare" onclick="switchSubtab('${site}','compare')">Compare runs</div>
   </div>
-
-  <!-- LOG -->
   <div class="subpanel active" id="${site}-panel-log">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
       <div class="filter-row" style="flex:1;margin:0">
-        <input type="text" id="${site}-search" placeholder="Search…" oninput="renderTable('${site}')">
-        <select id="${site}-f-tlc" onchange="renderTable('${site}')">
-          <option value="">All TLC</option><option>Pass</option><option>Marginal</option><option>Fail</option><option>Not done</option>
-        </select>
+        <input type="text" id="${site}-search" placeholder="Search..." oninput="renderTable('${site}')">
+        <select id="${site}-f-tlc" onchange="renderTable('${site}')"><option value="">All TLC</option><option>Pass</option><option>Marginal</option><option>Fail</option><option>Not done</option></select>
         <select id="${site}-f-feed" onchange="renderTable('${site}')"><option value="">All feedstocks</option></select>
       </div>
-      <button class="btn sm" onclick="exportCSV('${site}')">⬇ CSV</button>
+      <button class="btn sm" onclick="exportCSV('${site}')">Export CSV</button>
     </div>
-    <div class="empty-state" id="${site}-empty">🗃 No runs logged yet</div>
-    <div class="table-wrap">
-      <table class="runs-table" id="${site}-table" style="display:none">
-        <thead><tr>
-          <th>Date</th><th>Run ID</th><th>Feedstock</th><th>${cfg.reactorLabel}</th>
-          <th>V</th><th>A</th><th>Trig</th><th>Prod L</th>
-          <th>H₂%</th><th>CO₂%</th><th>pH</th><th>EC mS</th><th>Bar</th>
-          <th>TLC</th><th>${cfg.electrolyteLabel}</th><th>Electrode</th>
-          <th>Notes</th><th>Photos</th><th></th>
-        </tr></thead>
-        <tbody id="${site}-tbody"></tbody>
-      </table>
-    </div>
+    <div class="empty-state" id="${site}-empty">No runs logged yet</div>
+    <div class="table-wrap"><table class="runs-table" id="${site}-table" style="display:none">
+      <thead><tr><th>Date</th><th>Run ID</th><th>Feedstock</th><th>${cfg.reactorLabel}</th><th>V</th><th>A</th><th>Trig</th><th>Prod L</th><th>H2%</th><th>CO2%</th><th>pH</th><th>EC mS</th><th>Bar</th><th>TLC</th><th>${cfg.electrolyteLabel}</th><th>Electrode</th><th>Notes</th><th>Photos</th><th></th></tr></thead>
+      <tbody id="${site}-tbody"></tbody>
+    </table></div>
   </div>
-
-  <!-- CHARTS -->
   <div class="subpanel" id="${site}-panel-charts">
-    <div style="font-size:11px;color:var(--text3);margin-bottom:14px">Most recent 30 runs · oldest → newest</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:14px">Most recent 30 runs, oldest to newest</div>
     <div class="chart-grid">
-      <div class="chart-card"><div class="chart-label">H₂ % over time</div>
-        <div style="position:relative;height:200px"><canvas id="${site}-c-h2" role="img" aria-label="H2 over time"></canvas></div></div>
-      <div class="chart-card"><div class="chart-label">Production volume (L)</div>
-        <div style="position:relative;height:200px"><canvas id="${site}-c-pvol" role="img" aria-label="Production volume"></canvas></div></div>
-      <div class="chart-card"><div class="chart-label">Voltage & current</div>
-        <div style="position:relative;height:200px"><canvas id="${site}-c-vi" role="img" aria-label="Voltage and current"></canvas></div>
-        <div class="chart-legend">
-          <span><span class="leg-dot" style="background:#EF9F27"></span>Voltage (V)</span>
-          <span><span class="leg-dot" style="background:#D85A30"></span>Current (A) — dashed</span>
-        </div></div>
-      <div class="chart-card"><div class="chart-label">pH & conductivity</div>
-        <div style="position:relative;height:200px"><canvas id="${site}-c-phec" role="img" aria-label="pH and conductivity"></canvas></div>
-        <div class="chart-legend">
-          <span><span class="leg-dot" style="background:#D4537E"></span>pH</span>
-          <span><span class="leg-dot" style="background:#639922"></span>EC mS/cm — dashed</span>
-        </div></div>
+      <div class="chart-card"><div class="chart-label">H2 % over time</div><div style="position:relative;height:200px"><canvas id="${site}-c-h2"></canvas></div></div>
+      <div class="chart-card"><div class="chart-label">Production volume (L)</div><div style="position:relative;height:200px"><canvas id="${site}-c-pvol"></canvas></div></div>
+      <div class="chart-card"><div class="chart-label">Voltage and current</div><div style="position:relative;height:200px"><canvas id="${site}-c-vi"></canvas></div>
+        <div class="chart-legend"><span><span class="leg-dot" style="background:#EF9F27"></span>Voltage (V)</span><span><span class="leg-dot" style="background:#D85A30"></span>Current (A) dashed</span></div></div>
+      <div class="chart-card"><div class="chart-label">pH and conductivity</div><div style="position:relative;height:200px"><canvas id="${site}-c-phec"></canvas></div>
+        <div class="chart-legend"><span><span class="leg-dot" style="background:#D4537E"></span>pH</span><span><span class="leg-dot" style="background:#639922"></span>EC mS/cm dashed</span></div></div>
     </div>
     <div class="card" style="margin-top:0">
-      <div class="card-title">🔬 Custom parameter explorer</div>
+      <div class="card-title">Custom parameter explorer</div>
       <div class="explorer-grid">
-        <div class="form-group"><label>Y-axis</label>
-          <select id="${site}-exp-y" onchange="renderExplorer('${site}')">${pOpts}</select></div>
-        <div class="form-group"><label>X-axis</label>
-          <select id="${site}-exp-x" onchange="renderExplorer('${site}')">
-            <option value="date">Date</option><option value="runIdx">Run number</option>${pOpts}
-          </select></div>
-        <div class="form-group"><label>Chart type</label>
-          <select id="${site}-exp-type" onchange="renderExplorer('${site}')">
-            <option value="line">Line</option><option value="bar">Bar</option><option value="scatter">Scatter</option>
-          </select></div>
-        <div class="form-group"><label>Colour by</label>
-          <select id="${site}-exp-grp" onchange="renderExplorer('${site}')">
-            <option value="none">None</option><option value="feed">Feedstock</option><option value="tlc">TLC result</option>
-          </select></div>
+        <div class="form-group"><label>Y-axis</label><select id="${site}-exp-y" onchange="renderExplorer('${site}')">${pOpts}</select></div>
+        <div class="form-group"><label>X-axis</label><select id="${site}-exp-x" onchange="renderExplorer('${site}')"><option value="date">Date</option><option value="runIdx">Run number</option>${pOpts}</select></div>
+        <div class="form-group"><label>Chart type</label><select id="${site}-exp-type" onchange="renderExplorer('${site}')"><option value="line">Line</option><option value="bar">Bar</option><option value="scatter">Scatter</option></select></div>
+        <div class="form-group"><label>Colour by</label><select id="${site}-exp-grp" onchange="renderExplorer('${site}')"><option value="none">None</option><option value="feed">Feedstock</option><option value="tlc">TLC result</option></select></div>
       </div>
-      <div style="position:relative;height:280px">
-        <canvas id="${site}-c-exp" role="img" aria-label="Custom explorer"></canvas>
-      </div>
+      <div style="position:relative;height:280px"><canvas id="${site}-c-exp"></canvas></div>
       <div id="${site}-exp-leg" class="chart-legend" style="margin-top:10px"></div>
     </div>
+  </div>
+  <div class="subpanel" id="${site}-panel-compare">
+    <div class="card">
+      <div class="card-title">Compare runs - overlay any runs on one chart</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Select up to 6 historical runs. Each gets its own colour across all parameter charts.</div>
+      <div class="compare-selectors" id="${site}-cmp-selectors"></div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:14px">
+        <button class="btn sm ghost" onclick="addCmpSlot('${site}')">+ Add another run</button>
+        <button class="btn sm" onclick="clearCmp('${site}')">Clear all</button>
+      </div>
+      <div class="run-pills" id="${site}-cmp-pills"></div>
+      <div class="cmp-chart-wrap">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+          <div class="cmp-chart-title" style="margin:0">Selected parameter overlay</div>
+          <div class="form-group" style="flex:1;min-width:150px;margin:0"><select id="${site}-cmp-param" onchange="renderCompare('${site}')">${pOpts}</select></div>
+        </div>
+        <div style="position:relative;height:260px"><canvas id="${site}-c-cmp-main"></canvas></div>
+        <div id="${site}-cmp-main-leg" class="chart-legend" style="margin-top:10px"></div>
+      </div>
+      <div class="cmp-chart-wrap">
+        <div class="cmp-chart-title">All parameters side by side</div>
+        <div class="param-grid" id="${site}-cmp-param-grid"><div style="color:var(--text3);font-size:12px;padding:10px">Select runs above to see comparison.</div></div>
+      </div>
+    </div>
   </div>`;
-
-  g(`${site}-date`).value = new Date().toISOString().split('T')[0];
-  const ey = g(`${site}-exp-y`); if (ey) ey.value = 'H2pct';
+  g(`${site}-date`).value=new Date().toISOString().split('T')[0];
+  const ey=g(`${site}-exp-y`);if(ey)ey.value='H2pct';
+  const cp=g(`${site}-cmp-param`);if(cp)cp.value='H2pct';
   watchSels(site);
+  refreshCmpSelectors(site);
 }
 
-// ── PHOTOS ────────────────────────────────────────────────
-function previewImgs(site) {
-  const files = g(`${site}-imgs`).files;
-  const wrap = g(`${site}-previews`);
-  Array.from(files).forEach(f => {
-    const reader = new FileReader();
-    reader.onload = e => {
-      const src = e.target.result;
-      const div = document.createElement('div');
-      div.className = 'img-thumb';
-      div.innerHTML = `<img src="${src}" alt="${f.name}"><div class="img-label">${f.name}</div><button class="del">×</button>`;
-      div.querySelector('img').onclick = () => openLB(src, f.name);
-      div.querySelector('.del').onclick = ev => { ev.stopPropagation(); div.remove(); };
-      wrap.appendChild(div);
-    };
-    reader.readAsDataURL(f);
-  });
+function previewImgs(site){const files=g(`${site}-imgs`).files,wrap=g(`${site}-previews`);Array.from(files).forEach(f=>{const reader=new FileReader();reader.onload=e=>{const src=e.target.result;const div=document.createElement('div');div.className='img-thumb';div.innerHTML=`<img src="${src}" alt="${f.name}"><div class="img-label">${f.name}</div><button class="del">x</button>`;div.querySelector('img').onclick=()=>openLB(src,f.name);div.querySelector('.del').onclick=ev=>{ev.stopPropagation();div.remove();};wrap.appendChild(div);};reader.readAsDataURL(f);});}
+function collectPhotos(site){return Array.from(g(`${site}-previews`).querySelectorAll('.img-thumb img')).map(img=>({src:img.src,name:img.alt}));}
+
+async function saveRun(site){
+  const btn=g(`${site}-save-btn`);btn.disabled=true;btn.innerHTML='<span class="spin"></span> Saving...';
+  const fv=f=>gv(`${site}-${f}`);const clean=v=>(['','__new__'].includes(v))?'-':(v||'-');
+  const run={id:Date.now(),date:fv('date')||new Date().toISOString().split('T')[0],runId:fv('runid')||'-',feed:clean(fv('feed')),sdr:fv('sdr')||'-',volt:fv('volt'),curr:fv('curr'),trig:fv('trig'),elec:clean(fv('elec')),elec2:fv('elec2')||'-',pvol:fv('pvol'),h2:fv('h2'),co2:fv('co2'),ch4:fv('ch4'),ph:fv('ph'),cond:fv('cond'),pres:fv('pres'),tlc:fv('tlc')||'Not done',notes:fv('notes'),photos:collectPhotos(site)};
+  if(scriptUrl){try{const res=await apiPost({site,run:{RunID:run.runId==='-'?'':run.runId,Date:run.date,Feedstock:run.feed==='-'?'':run.feed,ReactorType:run.sdr==='-'?'':run.sdr,Voltage:run.volt?parseFloat(run.volt):'',Current:run.curr?parseFloat(run.curr):'',Trigger:run.trig?parseFloat(run.trig):'',Electrolyte:run.elec==='-'?'':run.elec,Electrode:run.elec2==='-'?'':run.elec2,ProductionL:run.pvol?parseFloat(run.pvol):'',H2pct:run.h2?parseFloat(run.h2):'',CO2pct:run.co2?parseFloat(run.co2):'',CH4pct:run.ch4?parseFloat(run.ch4):'',pH:run.ph?parseFloat(run.ph):'',Conductivity:run.cond?parseFloat(run.cond):'',Pressure:run.pres?parseFloat(run.pres):'',TLC:run.tlc,Notes:run.notes,Photos:run.photos}});if(res&&res.rowId){run._rowId=res.rowId;setSyncStatus('ok','Google Sheets connected');}else throw new Error();}catch(e){toast('Saved locally - Sheets sync failed',true);setSyncStatus('err','Sync error');}}
+  store[site].push(run);renderTable(site);updateMetrics(site);refreshFeedFilter(site);refreshCmpSelectors(site);refreshAllCharts(site);clearForm(site);
+  toast(scriptUrl?'Run saved to Google Sheets':'Run saved locally');
+  btn.disabled=false;btn.innerHTML='Save this run';return run;
 }
-function collectPhotos(site) {
-  return Array.from(g(`${site}-previews`).querySelectorAll('.img-thumb img')).map(img => ({ src: img.src, name: img.alt }));
+async function saveAndAnother(site){const savedDate=gv(`${site}-date`);await saveRun(site);g(`${site}-date`).value=savedDate;g(`${site}-sdr`).focus();g(`${site}-runid`).value='';toast('Saved - enter next reactor details');}
+function clearForm(site){['runid','volt','curr','trig','elec2','pvol','h2','co2','ch4','ph','cond','pres','notes'].forEach(f=>{const el=g(`${site}-${f}`);if(el)el.value='';});['feed','elec','tlc'].forEach(f=>{const el=g(`${site}-${f}`);if(el)el.value='';});['feed','elec'].forEach(f=>{const r=g(`${site}-${f}-new`);if(r)r.style.display='none';});g(`${site}-previews`).innerHTML='';g(`${site}-date`).value=new Date().toISOString().split('T')[0];}
+
+function refreshFeedFilter(site){const sel=g(`${site}-f-feed`);if(!sel)return;const feeds=[...new Set(store[site].map(r=>r.feed).filter(f=>f&&f!=='-'))];const cur=sel.value;sel.innerHTML=`<option value="">All feedstocks</option>`+feeds.map(f=>`<option value="${f}">${f}</option>`).join('');if(feeds.includes(cur))sel.value=cur;}
+function renderTable(site){
+  const search=(gv(`${site}-search`)||'').toLowerCase(),fTlc=gv(`${site}-f-tlc`),fFeed=gv(`${site}-f-feed`);
+  const rows=store[site].filter(r=>{const hay=[r.date,r.runId,r.feed,r.sdr,r.tlc,r.notes,r.elec,r.elec2].join(' ').toLowerCase();return(!search||hay.includes(search))&&(!fTlc||r.tlc===fTlc)&&(!fFeed||r.feed===fFeed);}).slice().reverse();
+  const tbody=g(`${site}-tbody`),table=g(`${site}-table`),empty=g(`${site}-empty`);
+  if(!rows.length){table.style.display='none';empty.style.display='block';return;}
+  table.style.display='table';empty.style.display='none';
+  const fmt=v=>v?parseFloat(v):'';
+  tbody.innerHTML=rows.map(r=>{const tlcCls=r.tlc==='Pass'?'green':r.tlc==='Fail'?'red':r.tlc==='Marginal'?'amber':'gray';const photos=r.photos&&r.photos.length?`<div class="thumb-row">${r.photos.map(p=>`<img class="thumb-sm" src="${p.src}" title="${p.name}" alt="${p.name}" onclick="openLB('${p.src}','${p.name}')">`).join('')}</div>`:'<span style="color:var(--text3)">-</span>';return`<tr><td style="white-space:nowrap">${r.date}</td><td><strong>${r.runId}</strong></td><td>${r.feed}</td><td>${r.sdr}</td><td>${r.volt?fmt(r.volt).toFixed(2)+'V':'-'}</td><td>${r.curr?fmt(r.curr).toFixed(2)+'A':'-'}</td><td>${r.trig||'-'}</td><td>${r.pvol?fmt(r.pvol).toFixed(2):'-'}</td><td style="color:var(--green);font-weight:700">${r.h2?fmt(r.h2).toFixed(2)+'%':'-'}</td><td>${r.co2?fmt(r.co2).toFixed(2)+'%':'-'}</td><td>${r.ph||'-'}</td><td>${r.cond?r.cond+' mS':'-'}</td><td>${r.pres?r.pres+' bar':'-'}</td><td><span class="badge ${tlcCls}">${r.tlc||'-'}</span></td><td style="font-size:11px">${r.elec}</td><td style="font-size:11px">${r.elec2}</td><td style="max-width:140px;white-space:pre-wrap;font-size:11px;color:var(--text2)">${r.notes||'-'}</td><td>${photos}</td><td><button class="btn sm danger" onclick="deleteRun('${site}',${r.id})">del</button></td></tr>`;}).join('');
 }
+async function deleteRun(site,id){const run=store[site].find(r=>r.id===id);if(!run||!confirm(`Delete run ${run.runId} (${run.date})?`))return;if(scriptUrl&&run._rowId)await apiFetch({site,action:'delete',rowId:run._rowId});store[site]=store[site].filter(r=>r.id!==id);renderTable(site);updateMetrics(site);refreshAllCharts(site);refreshCmpSelectors(site);}
+function updateMetrics(site){const runs=store[site];g(`${site}-m-runs`).textContent=runs.length;const h2s=runs.filter(r=>r.h2).map(r=>parseFloat(r.h2));g(`${site}-m-h2`).textContent=h2s.length?(h2s.reduce((a,b)=>a+b,0)/h2s.length).toFixed(1)+'%':'-';const vs=runs.filter(r=>r.volt).map(r=>parseFloat(r.volt));g(`${site}-m-volt`).textContent=vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(2)+'V':'-';const ps=runs.filter(r=>r.pvol).map(r=>parseFloat(r.pvol));g(`${site}-m-prod`).textContent=ps.length?ps.reduce((a,b)=>a+b,0).toFixed(1)+'L':'-';const ts=runs.filter(r=>r.trig).map(r=>parseInt(r.trig));g(`${site}-m-trig`).textContent=ts.length?ts[ts.length-1]:'-';}
+function exportCSV(site){const cfg=SITE_CFG[site];const cols=['Date','Run ID','Feedstock',cfg.reactorLabel,'Voltage(V)','Current(A)','Trigger','Production(L)','H2(%)','CO2(%)','CH4(%)','pH','Conductivity(mS)','Pressure(bar)','TLC',cfg.electrolyteLabel,'Electrode','Notes'];const rows=store[site].map(r=>[r.date,r.runId,r.feed,r.sdr,r.volt,r.curr,r.trig,r.pvol,r.h2,r.co2,r.ch4,r.ph,r.cond,r.pres,r.tlc,r.elec,r.elec2,`"${(r.notes||'').replace(/"/g,'""')}"`]);const csv=[cols,...rows].map(r=>r.join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=`ossus_${site}_${new Date().toISOString().split('T')[0]}.csv`;a.click();}
 
-// ── SAVE ──────────────────────────────────────────────────
-async function saveRun(site) {
-  const btn = g(`${site}-save-btn`);
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spin"></span> Saving…';
+// Compare
+const cmpSlots={eternis:['',''],sayaji:['','']};
+function runLabel(r){return`${r.date}${r.runId&&r.runId!=='-'?' - '+r.runId:''}${r.sdr&&r.sdr!=='-'?' ('+r.sdr+')':''}`;}
+function refreshCmpSelectors(site){
+  const wrap=g(`${site}-cmp-selectors`);if(!wrap)return;
+  const runs=store[site];
+  const opts=runs.length?runs.map(r=>`<option value="${r.id}">${runLabel(r)}</option>`).join(''):'<option value="">No runs yet</option>';
+  while(cmpSlots[site].length<2)cmpSlots[site].push('');
+  wrap.innerHTML=cmpSlots[site].map((val,i)=>`<div class="form-group" style="min-width:180px"><label>Run ${i+1}</label><select id="${site}-cmp-sel-${i}" onchange="onCmpChange('${site}',${i})"><option value="">pick a run</option>${opts}</select></div>`).join('');
+  cmpSlots[site].forEach((val,i)=>{const sel=g(`${site}-cmp-sel-${i}`);if(sel&&val)sel.value=val;});
+  renderCmpPills(site);
+}
+function onCmpChange(site,idx){cmpSlots[site][idx]=gv(`${site}-cmp-sel-${idx}`);renderCmpPills(site);renderCompare(site);}
+function addCmpSlot(site){if(cmpSlots[site].length>=6){toast('Max 6 runs');return;}cmpSlots[site].push('');refreshCmpSelectors(site);}
+function clearCmp(site){cmpSlots[site]=['',''];refreshCmpSelectors(site);renderCompare(site);}
+function getSelRuns(site){return cmpSlots[site].filter(id=>id).map(id=>store[site].find(r=>String(r.id)===String(id))).filter(Boolean);}
+function renderCmpPills(site){const runs=getSelRuns(site);const wrap=g(`${site}-cmp-pills`);if(!wrap)return;wrap.innerHTML=runs.map((r,i)=>`<span class="run-pill" style="color:${RUN_COLORS[i%RUN_COLORS.length]};border-color:${RUN_COLORS[i%RUN_COLORS.length]}"><span style="width:8px;height:8px;border-radius:50%;background:${RUN_COLORS[i%RUN_COLORS.length]};display:inline-block"></span>${runLabel(r)}</span>`).join('');}
 
-  const fv = f => gv(`${site}-${f}`);
-  const clean = (v) => (['', '__new__'].includes(v)) ? '—' : (v || '—');
-
-  const run = {
-    id: Date.now(),
-    date: fv('date') || new Date().toISOString().split('T')[0],
-    runId: fv('runid') || '—',
-    feed: clean(fv('feed')),
-    sdr: fv('sdr') || '—',
-    volt: fv('volt'), curr: fv('curr'), trig: fv('trig'),
-    elec: clean(fv('elec')), elec2: fv('elec2') || '—',
-    pvol: fv('pvol'), h2: fv('h2'), co2: fv('co2'), ch4: fv('ch4'),
-    ph: fv('ph'), cond: fv('cond'), pres: fv('pres'),
-    tlc: fv('tlc') || 'Not done',
-    notes: fv('notes'),
-    photos: collectPhotos(site)
-  };
-
-  // Save to Google Sheets
-  if (scriptUrl) {
-    const payload = {
-      site,
-      run: {
-        RunID: run.runId === '—' ? '' : run.runId,
-        Date: run.date,
-        Feedstock: run.feed === '—' ? '' : run.feed,
-        ReactorType: run.sdr === '—' ? '' : run.sdr,
-        Voltage: run.volt ? parseFloat(run.volt) : '',
-        Current: run.curr ? parseFloat(run.curr) : '',
-        Trigger: run.trig ? parseFloat(run.trig) : '',
-        Electrolyte: run.elec === '—' ? '' : run.elec,
-        Electrode: run.elec2 === '—' ? '' : run.elec2,
-        ProductionL: run.pvol ? parseFloat(run.pvol) : '',
-        H2pct: run.h2 ? parseFloat(run.h2) : '',
-        CO2pct: run.co2 ? parseFloat(run.co2) : '',
-        CH4pct: run.ch4 ? parseFloat(run.ch4) : '',
-        pH: run.ph ? parseFloat(run.ph) : '',
-        Conductivity: run.cond ? parseFloat(run.cond) : '',
-        Pressure: run.pres ? parseFloat(run.pres) : '',
-        TLC: run.tlc,
-        Notes: run.notes,
-        Photos: run.photos  // stored as JSON in sheet
-      }
-    };
-    try {
-      const res = await apiPost(payload);
-      if (res && res.rowId) { run._rowId = res.rowId; setSyncStatus('ok', '● Google Sheets ✓'); }
-      else throw new Error('Save failed');
-    } catch (e) {
-      toast('⚠ Saved locally — Sheets sync failed', true);
-      setSyncStatus('err', '● Sync error');
-    }
-  }
-
-  store[site].push(run);
-  renderTable(site); updateMetrics(site); refreshFeedFilter(site);
-  refreshAllCharts(site);
-  clearForm(site);
-  toast(scriptUrl ? '✓ Run saved to Google Sheets' : '✓ Run saved locally');
-  btn.disabled = false; btn.innerHTML = '💾 Save run';
+function renderCompare(site){
+  const runs=getSelRuns(site);
+  const paramKey=gv(`${site}-cmp-param`)||'H2pct';
+  const yP=PARAMS.find(p=>p.key===paramKey)||PARAMS[0];
+  // Main overlay bar chart for selected param
+  mkChart(`${site}-c-cmp-main`,'bar',{
+    labels:runs.map(r=>runLabel(r)),
+    datasets:[{label:yP.label,data:runs.map(r=>r[yP.store]?parseFloat(r[yP.store]):null),backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:2,borderRadius:5}]
+  },{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed.y!=null?ctx.parsed.y.toFixed(3):'-'}${yP.unit?' ('+yP.unit+')':''}`}}},scales:{x:{ticks:{font:{size:10},maxRotation:25},grid:{color:'rgba(128,128,128,0.08)'}},y:{ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.08)'},title:{display:true,text:yP.label,font:{size:10}}}}});
+  const legEl=g(`${site}-cmp-main-leg`);
+  if(legEl)legEl.innerHTML=runs.map((r,i)=>`<span><span class="leg-dot" style="background:${RUN_COLORS[i%RUN_COLORS.length]}"></span>${runLabel(r)}</span>`).join('');
+  // Mini charts per parameter
+  const grid=g(`${site}-cmp-param-grid`);if(!grid)return;
+  if(!runs.length){grid.innerHTML='<div style="color:var(--text3);font-size:12px;padding:10px">Select runs above.</div>';return;}
+  grid.innerHTML=PARAMS.map(p=>`<div class="param-mini"><div class="param-mini-title">${p.label}${p.unit?' ('+p.unit+')':''}</div><div style="position:relative;height:120px"><canvas id="${site}-cmp-mini-${p.key}"></canvas></div></div>`).join('');
+  setTimeout(()=>{PARAMS.forEach(p=>{mkChart(`${site}-cmp-mini-${p.key}`,'bar',{labels:runs.map(r=>r.runId&&r.runId!=='-'?r.runId:r.date.slice(5)),datasets:[{label:p.label,data:runs.map(r=>r[p.store]?parseFloat(r[p.store]):null),backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:1.5,borderRadius:3}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed.y!=null?ctx.parsed.y.toFixed(2):'-'}`}}},scales:{x:{ticks:{font:{size:9},maxRotation:15},grid:{display:false}},y:{ticks:{font:{size:9},maxTicksLimit:4},grid:{color:'rgba(128,128,128,0.07)'}}}});});},30);
 }
 
-function clearForm(site) {
-  ['runid','volt','curr','trig','elec2','pvol','h2','co2','ch4','ph','cond','pres','notes'].forEach(f => {
-    const el = g(`${site}-${f}`); if (el) el.value = '';
-  });
-  ['feed','elec','tlc'].forEach(f => { const el = g(`${site}-${f}`); if (el) el.value = ''; });
-  ['feed','elec'].forEach(f => { const r = g(`${site}-${f}-new`); if (r) r.style.display = 'none'; });
-  g(`${site}-previews`).innerHTML = '';
-  g(`${site}-date`).value = new Date().toISOString().split('T')[0];
-}
-
-// ── TABLE ─────────────────────────────────────────────────
-function refreshFeedFilter(site) {
-  const sel = g(`${site}-f-feed`); if (!sel) return;
-  const feeds = [...new Set(store[site].map(r => r.feed).filter(f => f && f !== '—'))];
-  const cur = sel.value;
-  sel.innerHTML = `<option value="">All feedstocks</option>` + feeds.map(f => `<option value="${f}">${f}</option>`).join('');
-  if (feeds.includes(cur)) sel.value = cur;
-}
-
-function renderTable(site) {
-  const search = (gv(`${site}-search`) || '').toLowerCase();
-  const fTlc = gv(`${site}-f-tlc`);
-  const fFeed = gv(`${site}-f-feed`);
-
-  const rows = store[site].filter(r => {
-    const hay = [r.date,r.runId,r.feed,r.sdr,r.tlc,r.notes,r.elec,r.elec2].join(' ').toLowerCase();
-    return (!search || hay.includes(search)) && (!fTlc || r.tlc === fTlc) && (!fFeed || r.feed === fFeed);
-  }).slice().reverse();
-
-  const tbody = g(`${site}-tbody`), table = g(`${site}-table`), empty = g(`${site}-empty`);
-  if (!rows.length) { table.style.display = 'none'; empty.style.display = 'block'; return; }
-  table.style.display = 'table'; empty.style.display = 'none';
-
-  const fmt = v => v ? parseFloat(v) : '';
-  tbody.innerHTML = rows.map(r => {
-    const tlcCls = r.tlc === 'Pass' ? 'green' : r.tlc === 'Fail' ? 'red' : r.tlc === 'Marginal' ? 'amber' : 'gray';
-    const photos = r.photos && r.photos.length
-      ? `<div class="thumb-row">${r.photos.map(p => `<img class="thumb-sm" src="${p.src}" title="${p.name}" alt="${p.name}" onclick="openLB('${p.src}','${p.name}')">`).join('')}</div>`
-      : '<span style="color:var(--text3)">—</span>';
-    return `<tr>
-      <td style="white-space:nowrap">${r.date}</td>
-      <td><strong>${r.runId}</strong></td>
-      <td>${r.feed}</td><td>${r.sdr}</td>
-      <td>${r.volt ? fmt(r.volt).toFixed(2)+'V' : '—'}</td>
-      <td>${r.curr ? fmt(r.curr).toFixed(2)+'A' : '—'}</td>
-      <td>${r.trig || '—'}</td>
-      <td>${r.pvol ? fmt(r.pvol).toFixed(2) : '—'}</td>
-      <td style="color:var(--green);font-weight:700">${r.h2 ? fmt(r.h2).toFixed(2)+'%' : '—'}</td>
-      <td>${r.co2 ? fmt(r.co2).toFixed(2)+'%' : '—'}</td>
-      <td>${r.ph || '—'}</td>
-      <td>${r.cond ? r.cond+' mS' : '—'}</td>
-      <td>${r.pres ? r.pres+' bar' : '—'}</td>
-      <td><span class="badge ${tlcCls}">${r.tlc || '—'}</span></td>
-      <td style="font-size:11px">${r.elec}</td>
-      <td style="font-size:11px">${r.elec2}</td>
-      <td style="max-width:140px;white-space:pre-wrap;font-size:11px;color:var(--text2)">${r.notes || '—'}</td>
-      <td>${photos}</td>
-      <td><button class="btn sm danger" onclick="deleteRun('${site}',${r.id})">🗑</button></td>
-    </tr>`;
-  }).join('');
-}
-
-async function deleteRun(site, id) {
-  const run = store[site].find(r => r.id === id);
-  if (!run || !confirm(`Delete run ${run.runId} (${run.date})?`)) return;
-  if (scriptUrl && run._rowId) {
-    await apiFetch({ site, action: 'delete', rowId: run._rowId });
-  }
-  store[site] = store[site].filter(r => r.id !== id);
-  renderTable(site); updateMetrics(site); refreshAllCharts(site);
-}
-
-function updateMetrics(site) {
-  const runs = store[site];
-  g(`${site}-m-runs`).textContent = runs.length;
-  const h2s = runs.filter(r => r.h2).map(r => parseFloat(r.h2));
-  g(`${site}-m-h2`).textContent = h2s.length ? (h2s.reduce((a,b)=>a+b,0)/h2s.length).toFixed(1)+'%' : '—';
-  const vs = runs.filter(r => r.volt).map(r => parseFloat(r.volt));
-  g(`${site}-m-volt`).textContent = vs.length ? (vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(2)+'V' : '—';
-  const ps = runs.filter(r => r.pvol).map(r => parseFloat(r.pvol));
-  g(`${site}-m-prod`).textContent = ps.length ? ps.reduce((a,b)=>a+b,0).toFixed(1)+'L' : '—';
-  const ts = runs.filter(r => r.trig).map(r => parseInt(r.trig));
-  g(`${site}-m-trig`).textContent = ts.length ? ts[ts.length-1] : '—';
-}
-
-function exportCSV(site) {
-  const cfg = SITE_CFG[site];
-  const cols = ['Date','Run ID','Feedstock',cfg.reactorLabel,'Voltage(V)','Current(A)','Trigger','Production(L)','H2(%)','CO2(%)','CH4(%)','pH','Conductivity(mS)','Pressure(bar)','TLC',cfg.electrolyteLabel,'Electrode','Notes'];
-  const rows = store[site].map(r => [r.date,r.runId,r.feed,r.sdr,r.volt,r.curr,r.trig,r.pvol,r.h2,r.co2,r.ch4,r.ph,r.cond,r.pres,r.tlc,r.elec,r.elec2,`"${(r.notes||'').replace(/"/g,'""')}"`]);
-  const csv = [cols,...rows].map(r=>r.join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = `ossus_${site}_${new Date().toISOString().split('T')[0]}.csv`;
-  a.click();
-}
-
-// ── CHARTS ────────────────────────────────────────────────
-const baseOpts = (yLabel='') => ({
-  responsive: true, maintainAspectRatio: false,
-  plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label||''}: ${typeof ctx.parsed.y==='number'?ctx.parsed.y.toFixed(2):ctx.parsed.y}` } } },
-  scales: {
-    x: { ticks: { font:{size:10}, maxRotation:45, autoSkip:true, maxTicksLimit:10 }, grid: { color:'rgba(128,128,128,0.08)' } },
-    y: { ticks: { font:{size:10} }, grid: { color:'rgba(128,128,128,0.08)' }, title: { display:!!yLabel, text:yLabel, font:{size:10} } }
-  }
-});
-
-function mkChart(id, type, data, opts) {
-  if (chartRefs[id]) { chartRefs[id].destroy(); delete chartRefs[id]; }
-  const canvas = g(id); if (!canvas) return;
-  chartRefs[id] = new Chart(canvas, { type, data, options: opts });
-}
-
-function refreshAllCharts(site) {
-  const runs = store[site].slice(-30);
-  const labels = runs.map(r => r.date + (r.runId && r.runId !== '—' ? ' #'+r.runId : ''));
-
-  mkChart(`${site}-c-h2`, 'line', {
-    labels, datasets: [{ label:'H₂ %', data:runs.map(r=>r.h2?parseFloat(r.h2):null),
-      borderColor:'#1D9E75', backgroundColor:'rgba(29,158,117,0.07)', tension:.3, pointRadius:4, spanGaps:true, fill:true }]
-  }, baseOpts('%'));
-
-  mkChart(`${site}-c-pvol`, 'bar', {
-    labels, datasets: [{ label:'Production (L)', data:runs.map(r=>r.pvol?parseFloat(r.pvol):null),
-      backgroundColor:'rgba(83,74,183,0.65)', borderRadius:4 }]
-  }, baseOpts('L'));
-
-  const dual = (y1label, y2label) => ({
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false} },
-    scales:{
-      x:{ ticks:{font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:10}, grid:{color:'rgba(128,128,128,0.08)'} },
-      y:{ position:'left', ticks:{font:{size:10}}, grid:{color:'rgba(128,128,128,0.08)'}, title:{display:true,text:y1label,font:{size:10}} },
-      y1:{ position:'right', ticks:{font:{size:10}}, grid:{drawOnChartArea:false}, title:{display:true,text:y2label,font:{size:10}} }
-    }
-  });
-
-  mkChart(`${site}-c-vi`, 'line', {
-    labels, datasets: [
-      { label:'Voltage (V)', data:runs.map(r=>r.volt?parseFloat(r.volt):null), borderColor:'#EF9F27', tension:.3, pointRadius:3, spanGaps:true, yAxisID:'y', backgroundColor:'transparent' },
-      { label:'Current (A)', data:runs.map(r=>r.curr?parseFloat(r.curr):null), borderColor:'#D85A30', tension:.3, pointRadius:3, spanGaps:true, borderDash:[5,4], yAxisID:'y1', backgroundColor:'transparent' }
-    ]
-  }, dual('V','A'));
-
-  mkChart(`${site}-c-phec`, 'line', {
-    labels, datasets: [
-      { label:'pH', data:runs.map(r=>r.ph?parseFloat(r.ph):null), borderColor:'#D4537E', tension:.3, pointRadius:3, spanGaps:true, yAxisID:'y', backgroundColor:'transparent' },
-      { label:'EC (mS/cm)', data:runs.map(r=>r.cond?parseFloat(r.cond):null), borderColor:'#639922', tension:.3, pointRadius:3, spanGaps:true, borderDash:[5,4], yAxisID:'y1', backgroundColor:'transparent' }
-    ]
-  }, dual('pH','mS/cm'));
-
+// Charts
+const baseOpts=(yLabel='')=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label||''}: ${typeof ctx.parsed.y==='number'?ctx.parsed.y.toFixed(2):ctx.parsed.y}`}}},scales:{x:{ticks:{font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:10},grid:{color:'rgba(128,128,128,0.08)'}},y:{ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.08)'},title:{display:!!yLabel,text:yLabel,font:{size:10}}}}});
+function mkChart(id,type,data,opts){if(chartRefs[id]){chartRefs[id].destroy();delete chartRefs[id];}const canvas=g(id);if(!canvas)return;chartRefs[id]=new Chart(canvas,{type,data,options:opts});}
+function refreshAllCharts(site){
+  const runs=store[site].slice(-30);const labels=runs.map(r=>r.date+(r.runId&&r.runId!=='-'?' #'+r.runId:''));
+  mkChart(`${site}-c-h2`,'line',{labels,datasets:[{label:'H2 %',data:runs.map(r=>r.h2?parseFloat(r.h2):null),borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.07)',tension:.3,pointRadius:4,spanGaps:true,fill:true}]},baseOpts('%'));
+  mkChart(`${site}-c-pvol`,'bar',{labels,datasets:[{label:'Production (L)',data:runs.map(r=>r.pvol?parseFloat(r.pvol):null),backgroundColor:'rgba(83,74,183,0.65)',borderRadius:4}]},baseOpts('L'));
+  const dual=(y1,y2)=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:10},grid:{color:'rgba(128,128,128,0.08)'}},y:{position:'left',ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.08)'},title:{display:true,text:y1,font:{size:10}}},y1:{position:'right',ticks:{font:{size:10}},grid:{drawOnChartArea:false},title:{display:true,text:y2,font:{size:10}}}}});
+  mkChart(`${site}-c-vi`,'line',{labels,datasets:[{label:'Voltage (V)',data:runs.map(r=>r.volt?parseFloat(r.volt):null),borderColor:'#EF9F27',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,yAxisID:'y'},{label:'Current (A)',data:runs.map(r=>r.curr?parseFloat(r.curr):null),borderColor:'#D85A30',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,borderDash:[5,4],yAxisID:'y1'}]},dual('V','A'));
+  mkChart(`${site}-c-phec`,'line',{labels,datasets:[{label:'pH',data:runs.map(r=>r.ph?parseFloat(r.ph):null),borderColor:'#D4537E',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,yAxisID:'y'},{label:'EC (mS/cm)',data:runs.map(r=>r.cond?parseFloat(r.cond):null),borderColor:'#639922',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,borderDash:[5,4],yAxisID:'y1'}]},dual('pH','mS/cm'));
   renderExplorer(site);
 }
-
-const GRP_COLORS = { 'Pass':'#1D9E75','Marginal':'#EF9F27','Fail':'#E24B4A','Not done':'#888780' };
-const FEED_COLORS = ['#534AB7','#D85A30','#D4537E','#378ADD','#639922','#BA7517','#1D9E75','#888780'];
-
-function renderExplorer(site) {
-  const yKey = gv(`${site}-exp-y`) || 'H2pct';
-  const xKey = gv(`${site}-exp-x`) || 'date';
-  const cType = gv(`${site}-exp-type`) || 'line';
-  const grp = gv(`${site}-exp-grp`) || 'none';
-  const runs = store[site];
-  const legEl = g(`${site}-exp-leg`);
-  if (!runs.length) { if(legEl) legEl.innerHTML=''; return; }
-
-  const yP = PARAMS.find(p => p.key === yKey) || PARAMS[0];
-  const xP = PARAMS.find(p => p.key === xKey);
-  const yStore = yP.store;
-  const xStore = xP ? xP.store : xKey;
-
-  const valid = runs.filter(r => r[yStore] != null && r[yStore] !== '');
-
-  const getX = (r, i) => xKey === 'date' ? r.date : xKey === 'runIdx' ? i+1 : (xP ? parseFloat(r[xStore]||0) : i+1);
-
-  if (grp === 'none') {
-    const labels = valid.map((r,i) => String(getX(r,i)));
-    const data = cType === 'scatter'
-      ? valid.map((r,i) => ({ x: getX(r,i), y: parseFloat(r[yStore]) }))
-      : valid.map(r => parseFloat(r[yStore]));
-    mkChart(`${site}-c-exp`, cType === 'scatter' ? 'scatter' : cType, {
-      labels: cType === 'scatter' ? undefined : labels,
-      datasets: [{ label:yP.label, data, borderColor:yP.color, backgroundColor:yP.color+'44', tension:.3, pointRadius:4, borderRadius:3, spanGaps:true }]
-    }, { ...baseOpts(yP.label), plugins:{legend:{display:false}} });
-    legEl.innerHTML = `<span><span class="leg-dot" style="background:${yP.color}"></span>${yP.label}</span>`;
-  } else {
-    const gKey = grp === 'feed' ? 'feed' : 'tlc';
-    const groups = {};
-    valid.forEach((r,i) => { const k = r[gKey]||'—'; if(!groups[k]) groups[k]=[]; groups[k].push({r,i}); });
-    const gKeys = Object.keys(groups);
-    const allLabels = valid.map((r,i) => String(getX(r,i)));
-    const datasets = gKeys.map((gk,gi) => {
-      const color = grp === 'tlc' ? (GRP_COLORS[gk]||'#888780') : FEED_COLORS[gi%FEED_COLORS.length];
-      const pts = groups[gk];
-      return { label:gk,
-        data: cType==='scatter' ? pts.map(({r,i})=>({x:getX(r,i),y:parseFloat(r[yStore])})) : pts.map(({r})=>parseFloat(r[yStore])),
-        borderColor:color, backgroundColor:color+'44', tension:.3, pointRadius:4, borderRadius:3, spanGaps:true };
-    });
-    mkChart(`${site}-c-exp`, cType==='scatter'?'scatter':cType, {
-      labels: cType==='scatter'?undefined:allLabels, datasets
-    }, { ...baseOpts(yP.label), plugins:{legend:{display:false}} });
-    legEl.innerHTML = gKeys.map((gk,gi) => {
-      const color = grp==='tlc'?(GRP_COLORS[gk]||'#888780'):FEED_COLORS[gi%FEED_COLORS.length];
-      return `<span><span class="leg-dot" style="background:${color}"></span>${gk}</span>`;
-    }).join('');
+const GRP_COLORS={'Pass':'#1D9E75','Marginal':'#EF9F27','Fail':'#E24B4A','Not done':'#888780'};
+const FEED_COLORS=['#534AB7','#D85A30','#D4537E','#378ADD','#639922','#BA7517','#1D9E75','#888780'];
+function renderExplorer(site){
+  const yKey=gv(`${site}-exp-y`)||'H2pct',xKey=gv(`${site}-exp-x`)||'date',cType=gv(`${site}-exp-type`)||'line',grp=gv(`${site}-exp-grp`)||'none';
+  const runs=store[site];const legEl=g(`${site}-exp-leg`);if(!runs.length){if(legEl)legEl.innerHTML='';return;}
+  const yP=PARAMS.find(p=>p.key===yKey)||PARAMS[0];const xP=PARAMS.find(p=>p.key===xKey);
+  const valid=runs.filter(r=>r[yP.store]!=null&&r[yP.store]!=='');
+  const getX=(r,i)=>xKey==='date'?r.date:xKey==='runIdx'?i+1:(xP?parseFloat(r[xP.store]||0):i+1);
+  if(grp==='none'){
+    const labels=valid.map((r,i)=>String(getX(r,i)));const data=cType==='scatter'?valid.map((r,i)=>({x:getX(r,i),y:parseFloat(r[yP.store])})):valid.map(r=>parseFloat(r[yP.store]));
+    mkChart(`${site}-c-exp`,cType==='scatter'?'scatter':cType,{labels:cType==='scatter'?undefined:labels,datasets:[{label:yP.label,data,borderColor:yP.color,backgroundColor:yP.color+'44',tension:.3,pointRadius:4,borderRadius:3,spanGaps:true}]},{...baseOpts(yP.label),plugins:{legend:{display:false}}});
+    if(legEl)legEl.innerHTML=`<span><span class="leg-dot" style="background:${yP.color}"></span>${yP.label}</span>`;
+  }else{
+    const gKey=grp==='feed'?'feed':'tlc';const groups={};valid.forEach((r,i)=>{const k=r[gKey]||'-';if(!groups[k])groups[k]=[];groups[k].push({r,i});});
+    const gKeys=Object.keys(groups);const allLabels=valid.map((r,i)=>String(getX(r,i)));
+    const datasets=gKeys.map((gk,gi)=>{const color=grp==='tlc'?(GRP_COLORS[gk]||'#888780'):FEED_COLORS[gi%FEED_COLORS.length];const pts=groups[gk];return{label:gk,data:cType==='scatter'?pts.map(({r,i})=>({x:getX(r,i),y:parseFloat(r[yP.store])})):pts.map(({r})=>parseFloat(r[yP.store])),borderColor:color,backgroundColor:color+'44',tension:.3,pointRadius:4,borderRadius:3,spanGaps:true};});
+    mkChart(`${site}-c-exp`,cType==='scatter'?'scatter':cType,{labels:cType==='scatter'?undefined:allLabels,datasets},{...baseOpts(yP.label),plugins:{legend:{display:false}}});
+    if(legEl)legEl.innerHTML=gKeys.map((gk,gi)=>{const color=grp==='tlc'?(GRP_COLORS[gk]||'#888780'):FEED_COLORS[gi%FEED_COLORS.length];return`<span><span class="leg-dot" style="background:${color}"></span>${gk}</span>`;}).join('');
   }
 }
 
-// ── CLOCK ─────────────────────────────────────────────────
-function tick() {
-  g('clock').textContent = new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-}
-
-// ── INIT ──────────────────────────────────────────────────
-SITES.forEach(buildPanel);
-loadConfig();
-tick(); setInterval(tick, 30000);
+function tick(){g('clock').textContent=new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+SITES.forEach(buildPanel);loadConfig();tick();setInterval(tick,30000);
 </script>
 </body>
 </html>
