@@ -3,491 +3,882 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ossus — BES Operations Dashboard</title>
+<title>Ossus BES Dashboard</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--bg2:#f7f7f5;--bg3:#f0efeb;--text:#1a1a1a;--text2:#6b6b6b;--text3:#9a9a9a;--border:rgba(0,0,0,.1);--border2:rgba(0,0,0,.18);--green:#1D9E75;--green-bg:#e1f5ee;--amber:#BA7517;--amber-bg:#faeeda;--red:#A32D2D;--red-bg:#fcebeb;--blue:#185FA5;--radius:8px;--radius-lg:12px;--shadow:0 1px 4px rgba(0,0,0,.07)}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;--text:#f2f2f7;--text2:#aeaeb2;--text3:#636366;--border:rgba(255,255,255,.1);--border2:rgba(255,255,255,.18);--green:#5DCAA5;--green-bg:rgba(29,158,117,.15);--amber:#EF9F27;--amber-bg:rgba(186,117,23,.15);--red:#F09595;--red-bg:rgba(163,45,45,.15)}}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;font-size:14px}
-.app{max-width:1200px;margin:0 auto;padding:0 16px 60px}
-header{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;margin:0 -16px;padding:0 16px}
-.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:30px;height:30px;background:var(--text);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo-mark svg{width:17px;height:17px;fill:var(--bg)}
-.logo-name{font-size:15px;font-weight:700;letter-spacing:-.3px}
-.logo-sub{font-size:11px;color:var(--text2)}
-#sync-status{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text2);white-space:nowrap}
-#sync-status.ok{color:var(--green);border-color:var(--green);background:var(--green-bg)}
-#sync-status.err{color:var(--red);border-color:var(--red);background:var(--red-bg)}
-#sync-status.loading{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
-#clock{font-size:11px;color:var(--text3);white-space:nowrap}
-#setup-banner{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin:20px 0;box-shadow:var(--shadow)}
-#setup-banner.hidden{display:none}
-.setup-title{font-size:16px;font-weight:700;margin-bottom:6px}
-.setup-sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.6}
-.steps{counter-reset:s;list-style:none;margin-bottom:18px}
-.steps li{counter-increment:s;display:flex;gap:12px;margin-bottom:14px;font-size:13px;color:var(--text2);line-height:1.6}
-.steps li::before{content:counter(s);background:var(--text);color:var(--bg);min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
-.steps li strong{color:var(--text)}
-.steps li code{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12px;font-family:monospace;color:var(--text)}
-.url-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.url-row input{flex:1;min-width:200px;font-size:13px;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-family:inherit}
-.url-row input:focus{outline:none;border-color:var(--text);background:var(--bg)}
-.site-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:20px;margin-top:4px}
-.site-tab{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:all .15s}
-.site-tab.active{color:var(--text);border-bottom-color:var(--text)}
-.site-tab:hover:not(.active){color:var(--text)}
+:root{
+  --accent:#6C5CE7;--accent2:#a29bfe;--accent-bg:rgba(108,92,231,0.08);
+  --amber:#F6A623;--amber-bg:rgba(246,166,35,0.12);
+  --green:#00B894;--green-bg:rgba(0,184,148,0.12);
+  --red:#E17055;--red-bg:rgba(225,112,85,0.12);
+  --blue:#0984E3;--blue-bg:rgba(9,132,227,0.12);
+  --bg:#F4F3FF;--bg2:#FFFFFF;--bg3:#EDEAF8;
+  --sidebar:#1E1B4B;--sidebar2:#2D2A6E;--sidebar-text:rgba(255,255,255,0.65);--sidebar-active:#fff;
+  --text:#1a1a2e;--text2:#555577;--text3:#9999bb;
+  --border:rgba(108,92,231,0.12);--border2:rgba(108,92,231,0.22);
+  --radius:10px;--radius-lg:16px;--radius-xl:20px;
+  --shadow:0 2px 12px rgba(108,92,231,0.08);--shadow-lg:0 4px 24px rgba(108,92,231,0.13);
+  --sidebar-w:220px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0F0E1A;--bg2:#1A1830;--bg3:#231F3A;
+    --sidebar:#13112A;--sidebar2:#1E1B4B;
+    --text:#E8E6FF;--text2:#A09DC0;--text3:#605D80;
+    --border:rgba(108,92,231,0.15);--border2:rgba(108,92,231,0.28);
+    --accent-bg:rgba(108,92,231,0.14);
+    --green-bg:rgba(0,184,148,0.15);--amber-bg:rgba(246,166,35,0.15);
+    --red-bg:rgba(225,112,85,0.15);--blue-bg:rgba(9,132,227,0.15);
+    --shadow:0 2px 16px rgba(0,0,0,0.35);--shadow-lg:0 4px 32px rgba(0,0,0,0.45);
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar-w);background:var(--sidebar);min-height:100vh;display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:200;transition:transform .25s}
+.sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.sidebar-logo-mark{width:34px;height:34px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.sidebar-logo-mark svg{width:18px;height:18px;fill:#fff}
+.sidebar-logo-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.sidebar-logo-sub{font-size:11px;color:var(--sidebar-text);margin-top:2px}
+.sidebar-section{padding:16px 12px 4px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 16px;margin:2px 8px;border-radius:var(--radius);cursor:pointer;color:var(--sidebar-text);font-size:13px;font-weight:500;transition:all .15s;position:relative}
+.sidebar-item:hover{background:var(--sidebar2);color:#fff}
+.sidebar-item.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(108,92,231,0.35)}
+.sidebar-item .icon{width:18px;height:18px;flex-shrink:0;opacity:.8}
+.sidebar-item.active .icon{opacity:1}
+.sidebar-pill{background:var(--accent);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:auto}
+.sidebar-divider{border:none;border-top:1px solid rgba(255,255,255,0.06);margin:8px 16px}
+.sidebar-bottom{margin-top:auto;padding:16px}
+#sync-dot{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sidebar-text);padding:8px 8px;border-radius:var(--radius)}
+.sync-indicator{width:8px;height:8px;border-radius:50%;background:var(--text3);flex-shrink:0}
+.sync-indicator.ok{background:var(--green);box-shadow:0 0 6px var(--green)}
+.sync-indicator.err{background:var(--red)}
+.sync-indicator.loading{background:var(--amber);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text)}
+.topbar-sub{font-size:12px;color:var(--text3);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+#clock{font-size:12px;color:var(--text3);white-space:nowrap}
+.content{padding:24px 28px;flex:1}
+
+/* ── SITE TABS ── */
+.site-tabs{display:flex;gap:6px;margin-bottom:24px}
+.site-tab{padding:8px 20px;font-size:13px;font-weight:600;cursor:pointer;border-radius:var(--radius);background:var(--bg2);border:1px solid var(--border);color:var(--text2);transition:all .15s}
+.site-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 12px rgba(108,92,231,0.3)}
+.site-tab:hover:not(.active){border-color:var(--accent);color:var(--accent)}
 .site-panel{display:none}.site-panel.active{display:block}
-.subtabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
-.subtab{padding:8px 18px;font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:all .12s;white-space:nowrap}
-.subtab.active{color:var(--text);border-bottom-color:var(--text)}
-.subtab:hover:not(.active){color:var(--text)}
+
+/* ── SUBTABS ── */
+.subtabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px}
+.subtab{padding:10px 20px;font-size:12px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:all .12s;white-space:nowrap}
+.subtab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.subtab:hover:not(.active){color:var(--accent)}
 .subpanel{display:none}.subpanel.active{display:block}
-.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
-.card-title{font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:7px}
-.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-bottom:16px}
-.metric{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
-.metric-label{font-size:11px;color:var(--text2);margin-bottom:5px;font-weight:500}
-.metric-value{font-size:22px;font-weight:700;line-height:1}
-.metric-value.green{color:var(--green)}.metric-value.amber{color:var(--amber)}.metric-value.sm{font-size:16px}
-.section-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0 0 10px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:14px}
-.form-group{display:flex;flex-direction:column;gap:5px}
-.form-group label{font-size:11px;font-weight:600;color:var(--text2)}
-.form-group input,.form-group select,.form-group textarea{font-size:13px;padding:8px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);color:var(--text);width:100%;transition:border .12s;font-family:inherit}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--text);background:var(--bg)}
-.form-group textarea{resize:vertical;min-height:64px}
-select option{background:var(--bg);color:var(--text)}
-.divider{border:none;border-top:1px solid var(--border);margin:14px 0}
+
+/* ── SETUP BANNER ── */
+#setup-banner{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 28px;margin-bottom:24px;box-shadow:var(--shadow)}
+#setup-banner.hidden{display:none}
+.setup-title{font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.setup-sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.7}
+.steps{counter-reset:s;list-style:none;margin-bottom:20px}
+.steps li{counter-increment:s;display:flex;gap:14px;margin-bottom:14px;font-size:13px;color:var(--text2);line-height:1.7}
+.steps li::before{content:counter(s);background:var(--accent);color:#fff;min-width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
+.steps li strong{color:var(--text)}
+.steps li code{background:var(--accent-bg);border:1px solid var(--border2);border-radius:5px;padding:1px 7px;font-size:12px;font-family:monospace;color:var(--accent)}
+.url-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.url-row input{flex:1;min-width:220px;font-size:13px;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg3);color:var(--text);font-family:inherit}
+.url-row input:focus{outline:none;border-color:var(--accent);background:var(--bg2)}
+
+/* ── METRIC CARDS ── */
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.metric{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:box-shadow .15s}
+.metric:hover{box-shadow:var(--shadow-lg)}
+.metric::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:var(--accent)}
+.metric.green::before{background:var(--green)}
+.metric.amber::before{background:var(--amber)}
+.metric.blue::before{background:var(--blue)}
+.metric.red::before{background:var(--red)}
+.metric-icon{width:36px;height:36px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px}
+.metric-icon.purple{background:var(--accent-bg)}
+.metric-icon.green{background:var(--green-bg)}
+.metric-icon.amber{background:var(--amber-bg)}
+.metric-icon.blue{background:var(--blue-bg)}
+.metric-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.metric-value{font-size:26px;font-weight:800;line-height:1;color:var(--text)}
+.metric-value.accent{color:var(--accent)}
+.metric-value.green{color:var(--green)}
+.metric-value.amber{color:var(--amber)}
+.metric-sub{font-size:11px;color:var(--text3);margin-top:5px}
+
+/* ── CARDS ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text)}
+.card-title-sub{font-size:11px;color:var(--text3);font-weight:400}
+
+/* ── ACTIVE RUN BANNER ── */
+.active-run-banner{background:linear-gradient(135deg,var(--green-bg),var(--accent-bg));border:1px solid var(--green);border-radius:var(--radius-lg);padding:14px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.active-run-title{font-size:14px;font-weight:700;color:var(--green)}
+.active-run-sub{font-size:11px;color:var(--text2);margin-top:3px}
+
+/* ── FORM ── */
+.section-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0 0 12px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.04em}
+.form-group input,.form-group select,.form-group textarea{font-size:13px;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg3);color:var(--text);width:100%;transition:all .15s;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);background:var(--bg2);box-shadow:0 0 0 3px var(--accent-bg)}
+.form-group textarea{resize:vertical;min-height:56px}
+select option{background:var(--bg2);color:var(--text)}
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
 .new-opt-row{display:flex;gap:6px;margin-top:6px;align-items:center}
-.new-opt-row input{flex:1;font-size:12px;padding:6px 9px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:inherit}
-.btn{padding:8px 16px;font-size:12px;font-weight:600;border:1px solid var(--border2);border-radius:var(--radius);cursor:pointer;background:var(--bg);color:var(--text);transition:all .12s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-family:inherit;line-height:1}
-.btn:hover{background:var(--bg2)}.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}.btn.primary:hover{opacity:.85}
-.btn.sm{padding:5px 10px;font-size:11px}
-.btn.ghost{border-color:var(--green);color:var(--green);background:var(--green-bg)}.btn.ghost:hover{opacity:.85}
-.btn.danger{color:var(--red);border-color:transparent}.btn.danger:hover{background:var(--red-bg)}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.upload-zone{border:1.5px dashed var(--border2);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:all .15s;color:var(--text2);font-size:12px;line-height:1.6}
-.upload-zone:hover{background:var(--bg2)}
-.img-previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.img-thumb{position:relative;width:72px;height:72px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);cursor:pointer;flex-shrink:0}
-.img-thumb img{width:100%;height:100%;object-fit:cover;transition:opacity .12s}
+.new-opt-row input{flex:1;font-size:12px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-family:inherit}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 18px;font-size:12px;font-weight:700;border:1px solid var(--border2);border-radius:var(--radius);cursor:pointer;background:var(--bg2);color:var(--text);transition:all .15s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-family:inherit;line-height:1;letter-spacing:.02em}
+.btn:hover{background:var(--bg3);border-color:var(--accent);color:var(--accent)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 12px rgba(108,92,231,0.3)}
+.btn.primary:hover{opacity:.88;box-shadow:0 6px 16px rgba(108,92,231,0.4)}
+.btn.sm{padding:6px 12px;font-size:11px}
+.btn.ghost{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.btn.ghost:hover{opacity:.85}
+.btn.end-run{border-color:var(--red);color:var(--red);background:var(--red-bg);font-weight:700}
+.btn.end-run:hover{opacity:.85}
+.btn.danger{color:var(--red);border-color:transparent;background:transparent}
+.btn.danger:hover{background:var(--red-bg)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* ── UPLOAD ── */
+.upload-zone{border:1.5px dashed var(--border2);border-radius:var(--radius-lg);padding:16px;text-align:center;cursor:pointer;transition:all .15s;color:var(--text3);font-size:12px;line-height:1.7;background:var(--bg3)}
+.upload-zone:hover{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.img-previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.img-thumb{position:relative;width:72px;height:72px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);cursor:pointer;flex-shrink:0;box-shadow:var(--shadow)}
+.img-thumb img{width:100%;height:100%;object-fit:cover;transition:opacity .15s}
 .img-thumb:hover img{opacity:.75}
 .img-thumb .del{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.65);color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .img-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:9px;padding:2px 4px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+
+/* ── TABLE ── */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.runs-table{width:100%;border-collapse:collapse;font-size:12px;min-width:860px}
-.runs-table th{text-align:left;font-size:10px;font-weight:700;color:var(--text3);padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap;letter-spacing:.05em;text-transform:uppercase}
-.runs-table td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.runs-table{width:100%;border-collapse:collapse;font-size:12px;min-width:800px}
+.runs-table th{text-align:left;font-size:10px;font-weight:700;color:var(--text3);padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase}
+.runs-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
 .runs-table tr:last-child td{border-bottom:none}
-.runs-table tr:hover td{background:var(--bg2)}
-.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700}
-.badge.green{background:var(--green-bg);color:var(--green)}.badge.amber{background:var(--amber-bg);color:var(--amber)}.badge.red{background:var(--red-bg);color:var(--red)}.badge.gray{background:var(--bg3);color:var(--text2)}
-.thumb-sm{width:36px;height:36px;border-radius:5px;object-fit:cover;border:1px solid var(--border);cursor:pointer;transition:opacity .12s}
-.thumb-sm:hover{opacity:.75}.thumb-row{display:flex;gap:4px;flex-wrap:wrap}
-.empty-state{text-align:center;padding:40px 20px;color:var(--text3);font-size:13px}
-.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.filter-row input,.filter-row select{font-size:12px;padding:6px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:inherit}
-.filter-row input{flex:1;min-width:140px}
-.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px}
-.chart-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow)}
-.chart-label{font-size:10px;font-weight:700;color:var(--text3);margin-bottom:12px;letter-spacing:.05em;text-transform:uppercase}
-.chart-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11px;color:var(--text2)}
-.chart-legend span{display:flex;align-items:center;gap:4px}
-.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
-.explorer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-/* Compare tab */
-.compare-selectors{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
-.compare-selectors .form-group{flex:1;min-width:170px}
-.run-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;border:1.5px solid;margin:3px}
-.run-pills{margin-bottom:12px;min-height:24px}
-.cmp-chart-wrap{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
-.cmp-chart-title{font-size:10px;font-weight:700;color:var(--text3);margin-bottom:12px;letter-spacing:.05em;text-transform:uppercase}
-.param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.param-mini{background:var(--bg2);border-radius:var(--radius);padding:12px 14px}
+.runs-table tr:hover td{background:var(--accent-bg)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.03em}
+.badge.green{background:var(--green-bg);color:var(--green)}.badge.amber{background:var(--amber-bg);color:var(--amber)}.badge.red{background:var(--red-bg);color:var(--red)}.badge.gray{background:var(--bg3);color:var(--text2)}.badge.blue{background:var(--blue-bg);color:var(--blue)}.badge.purple{background:var(--accent-bg);color:var(--accent)}
+.thumb-sm{width:32px;height:32px;border-radius:6px;object-fit:cover;border:1px solid var(--border);cursor:pointer;transition:opacity .12s}
+.thumb-sm:hover{opacity:.75}
+.thumb-row{display:flex;gap:4px;flex-wrap:wrap}
+.empty-state{text-align:center;padding:48px 20px;color:var(--text3);font-size:13px}
+.empty-state .e-icon{font-size:36px;margin-bottom:10px}
+
+/* ── RUN SUMMARY CARD ── */
+.run-summary{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow);transition:box-shadow .15s}
+.run-summary:hover{box-shadow:var(--shadow-lg)}
+.run-summary-title{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text)}
+.run-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:8px}
+.run-summary-item{font-size:11px;color:var(--text2)}
+.run-summary-item strong{display:block;font-size:14px;color:var(--text);font-weight:700;margin-bottom:2px}
+
+/* ── FILTER ROW ── */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filter-row input,.filter-row select{font-size:12px;padding:7px 11px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-family:inherit;transition:border .12s}
+.filter-row input:focus,.filter-row select:focus{outline:none;border-color:var(--accent)}
+.filter-row input{flex:1;min-width:130px}
+
+/* ── CHARTS ── */
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:18px}
+.chart-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;box-shadow:var(--shadow)}
+.chart-label{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ── COMPARE ── */
+.cmp-selectors{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+.cmp-selectors .form-group{flex:1;min-width:190px}
+.run-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;border:1.5px solid;margin:3px}
+.run-pills{margin-bottom:14px;min-height:28px}
+.cmp-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.cmp-title{font-size:10px;font-weight:700;color:var(--text3);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+.param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.param-mini{background:var(--bg3);border-radius:var(--radius);padding:12px 14px}
 .param-mini-title{font-size:10px;font-weight:700;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
-/* Lightbox + Toast */
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;flex-direction:column;gap:14px}
-#lightbox img{max-width:92vw;max-height:82vh;border-radius:10px;object-fit:contain}
-#lightbox-caption{color:rgba(255,255,255,.6);font-size:12px;background:rgba(255,255,255,.1);padding:5px 14px;border-radius:20px}
-#lb-close{position:fixed;top:16px;right:20px;color:#fff;font-size:30px;cursor:pointer;background:none;border:none;line-height:1;opacity:.7}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:11px;color:var(--text2)}
+.chart-legend span{display:flex;align-items:center;gap:5px;font-weight:500}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* ── LIGHTBOX + TOAST ── */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;flex-direction:column;gap:14px}
+#lightbox img{max-width:92vw;max-height:82vh;border-radius:var(--radius-lg);object-fit:contain;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+#lightbox-caption{color:rgba(255,255,255,.6);font-size:12px;background:rgba(255,255,255,.1);padding:5px 16px;border-radius:20px;backdrop-filter:blur(4px)}
+#lb-close{position:fixed;top:18px;right:22px;color:#fff;font-size:30px;cursor:pointer;background:none;border:none;line-height:1;opacity:.7}
 #lb-close:hover{opacity:1}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:24px;font-size:13px;font-weight:500;transition:transform .25s;z-index:300;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--sidebar);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;font-weight:600;transition:transform .25s;z-index:300;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.25)}
 #toast.show{transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red)}
 .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;border-radius:50%;animation:rot .55s linear infinite;vertical-align:middle}
 @keyframes rot{to{transform:rotate(360deg)}}
-@media(max-width:600px){.form-grid{grid-template-columns:1fr 1fr}.metric-row{grid-template-columns:repeat(3,1fr)}.chart-grid{grid-template-columns:1fr}.logo-sub{display:none}}
+
+/* ── MOBILE ── */
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--text);padding:8px;font-size:22px}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .hamburger{display:block}
+  .content{padding:16px}
+  .topbar{padding:0 16px}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .metric-row{grid-template-columns:repeat(3,1fr)}
+  .chart-grid{grid-template-columns:1fr}
+}
 @media(max-width:400px){.form-grid{grid-template-columns:1fr}.metric-row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
+
 <div id="lightbox" onclick="closeLB()">
-  <button id="lb-close" onclick="closeLB()">x</button>
+  <button id="lb-close" onclick="closeLB()">&#x2715;</button>
   <img id="lb-img" src="" alt="">
   <div id="lightbox-caption"></div>
 </div>
 <div id="toast"></div>
-<header>
-  <div class="header-inner">
-    <div class="logo">
-      <div class="logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 1.9L13.2 6 8 9.1 2.8 6 8 2.9zM2 7.1L7.5 10v3.7L2 10.8V7.1zm7 6.6V10l5.5-2.9v3.7L9 13.7z"/></svg></div>
-      <div><div class="logo-name">Ossus BES</div><div class="logo-sub">Operations Dashboard</div></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 1.9L13.2 6 8 9.1 2.8 6 8 2.9zM2 7.1L7.5 10v3.7L2 10.8V7.1zm7 6.6V10l5.5-2.9v3.7L9 13.7z"/></svg></div>
+    <div class="sidebar-logo-name">Ossus BES</div>
+    <div class="sidebar-logo-sub">Operations Dashboard</div>
+  </div>
+
+  <div class="sidebar-section">Sites</div>
+  <div class="sidebar-item active" onclick="switchSite('eternis');setNav(this)" id="nav-eternis">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Eternis
+  </div>
+  <div class="sidebar-item" onclick="switchSite('sayaji');setNav(this)" id="nav-sayaji">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Sayaji
+  </div>
+
+  <hr class="sidebar-divider">
+  <div class="sidebar-section">View</div>
+  <div class="sidebar-item" onclick="goSubtab('log')" id="nav-log">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Run Log
+  </div>
+  <div class="sidebar-item" onclick="goSubtab('charts')" id="nav-charts">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Charts
+  </div>
+  <div class="sidebar-item" onclick="goSubtab('compare')" id="nav-compare">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Compare Runs
+  </div>
+
+  <div class="sidebar-bottom">
+    <div id="sync-dot">
+      <div class="sync-indicator" id="sync-indicator"></div>
+      <span id="sync-text">Not connected</span>
     </div>
-    <div style="display:flex;align-items:center;gap:10px">
-      <div id="sync-status">Not connected</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+    <div>
+      <div class="topbar-title" id="topbar-title">Eternis</div>
+      <div class="topbar-sub" id="topbar-sub">BES Operations</div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn sm" onclick="openSetup()">&#9881; Connect</button>
       <div id="clock"></div>
     </div>
   </div>
-</header>
-<div class="app">
-<div id="setup-banner">
-  <div class="setup-title">Connect Google Sheets - one-time setup</div>
-  <div class="setup-sub">Takes about 5 minutes. After setup, all runs save to your Sheet from any device.</div>
-  <ol class="steps">
-    <li>Open <strong><a href="https://sheets.new" target="_blank">sheets.new</a></strong> and rename it <strong>Ossus BES</strong></li>
-    <li>Click <strong>Extensions &gt; Apps Script</strong>, delete existing code, paste <code>ossus_apps_script.js</code>, then Save</li>
-    <li>Click <strong>Deploy &gt; New deployment</strong>, type: Web app, access: Anyone, Deploy, then Authorise</li>
-    <li>Copy the Web app URL and paste below</li>
-  </ol>
-  <div class="url-row">
-    <input type="text" id="script-url-input" placeholder="https://script.google.com/macros/s/.../exec">
-    <button class="btn primary" onclick="connectSheet()">Connect</button>
-    <button class="btn" onclick="skipSetup()">Skip for now</button>
+
+  <div class="content">
+    <div id="setup-banner" class="hidden">
+      <div class="setup-title">Connect Google Sheets</div>
+      <div class="setup-sub">One-time setup — after this, all data saves automatically from any device.</div>
+      <ol class="steps">
+        <li>Open <strong><a href="https://sheets.new" target="_blank" style="color:var(--accent)">sheets.new</a></strong> and rename it <strong>Ossus BES</strong></li>
+        <li>Click <strong>Extensions &gt; Apps Script</strong>, delete existing code, paste <code>ossus_apps_script.js</code>, Save</li>
+        <li>Click <strong>Deploy &gt; New deployment</strong>, type: Web app, access: Anyone, Deploy, Authorise</li>
+        <li>Copy the Web app URL and paste below</li>
+      </ol>
+      <div class="url-row">
+        <input type="text" id="script-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+        <button class="btn primary" onclick="connectSheet()">Connect</button>
+        <button class="btn" onclick="closeSetup()">Close</button>
+      </div>
+    </div>
+
+    <!-- Site panels -->
+    <div id="eternis" class="site-panel active"></div>
+    <div id="sayaji" class="site-panel"></div>
   </div>
-</div>
-<div class="site-tabs">
-  <div class="site-tab active" onclick="switchSite('eternis')">Eternis</div>
-  <div class="site-tab" onclick="switchSite('sayaji')">Sayaji</div>
-</div>
-<div id="eternis" class="site-panel active"></div>
-<div id="sayaji" class="site-panel"></div>
 </div>
 
 <script>
+// ── CONFIG ────────────────────────────────────────────────
 const CFG_KEY='ossus_script_url';
 let scriptUrl='';
+let currentSite='eternis';
+let currentTab='log';
+
 function loadConfig(){
   scriptUrl=localStorage.getItem(CFG_KEY)||'';
-  if(scriptUrl){document.getElementById('setup-banner').classList.add('hidden');setSyncStatus('loading','Loading...');loadAllRuns();}
+  if(scriptUrl){setSyncStatus('loading','Connecting...');loadAll();}
+  else{document.getElementById('setup-banner').classList.remove('hidden');}
 }
 function connectSheet(){
   const val=document.getElementById('script-url-input').value.trim();
   if(!val.startsWith('https://script.google.com')){toast('Paste a valid Apps Script URL',true);return;}
   scriptUrl=val;localStorage.setItem(CFG_KEY,scriptUrl);
-  document.getElementById('setup-banner').classList.add('hidden');setSyncStatus('loading','Connecting...');loadAllRuns();
+  closeSetup();setSyncStatus('loading','Connecting...');loadAll();
 }
-function skipSetup(){document.getElementById('setup-banner').classList.add('hidden');setSyncStatus('','Offline');toast('Running offline - data will reset on refresh');}
-function setSyncStatus(cls,text){const el=document.getElementById('sync-status');el.className=cls;el.textContent=text;}
+function openSetup(){document.getElementById('setup-banner').classList.remove('hidden');}
+function closeSetup(){document.getElementById('setup-banner').classList.add('hidden');}
+function setSyncStatus(cls,text){
+  const dot=document.getElementById('sync-indicator');
+  const txt=document.getElementById('sync-text');
+  dot.className='sync-indicator'+(cls?' '+cls:'');
+  txt.textContent=text;
+}
 
+// ── SITE / NAV ────────────────────────────────────────────
 const SITES=['eternis','sayaji'];
-const store={eternis:[],sayaji:[]};
+const tpStore={eternis:[],sayaji:[]};
+const activeRun={eternis:null,sayaji:null};
 const chartRefs={};
+
 const SITE_CFG={
   eternis:{reactorLabel:'T20',reactorPH:'T20-1, T20-A...',electrolyteLabel:'LTDS',electrolyteOpts:['LTDS'],feedstockOpts:['Yeast water','Vinasse','Distillery effluent','Dairy effluent']},
   sayaji:{reactorLabel:'SDR',reactorPH:'Graphite, Carbon cloth...',electrolyteLabel:'CSL type',electrolyteOpts:['CSL','Fermented CSL','Fermented CSL pH adjusted','CSL conductivity adjusted'],feedstockOpts:['Yeast water','Vinasse','Distillery effluent','Dairy effluent']}
 };
 const PARAMS=[
-  {key:'H2pct',label:'H2 %',unit:'%',color:'#1D9E75',store:'h2'},
-  {key:'CO2pct',label:'CO2 %',unit:'%',color:'#378ADD',store:'co2'},
-  {key:'ProductionL',label:'Production',unit:'L',color:'#534AB7',store:'pvol'},
-  {key:'Voltage',label:'Voltage',unit:'V',color:'#EF9F27',store:'volt'},
-  {key:'Current',label:'Current',unit:'A',color:'#D85A30',store:'curr'},
-  {key:'pH',label:'pH',unit:'',color:'#D4537E',store:'ph'},
-  {key:'Conductivity',label:'Conductivity',unit:'mS/cm',color:'#639922',store:'cond'},
-  {key:'Pressure',label:'Pressure',unit:'bar',color:'#888780',store:'pres'},
-  {key:'Trigger',label:'Trigger',unit:'',color:'#BA7517',store:'trig'}
+  {key:'H2pct',label:'H2 %',unit:'%',color:'#00B894',store:'h2',cumul:false},
+  {key:'CO2pct',label:'CO2 %',unit:'%',color:'#0984E3',store:'co2',cumul:false},
+  {key:'ProductionL',label:'Production',unit:'L',color:'#6C5CE7',store:'pvol',cumul:true},
+  {key:'Voltage',label:'Voltage',unit:'V',color:'#F6A623',store:'volt',cumul:false},
+  {key:'Current',label:'Current',unit:'A',color:'#E17055',store:'curr',cumul:true},
+  {key:'Trigger',label:'Trigger',unit:'',color:'#FDCB6E',store:'trig',cumul:true},
+  {key:'pH',label:'pH',unit:'',color:'#E84393',store:'ph',cumul:false},
+  {key:'Conductivity',label:'Cond.',unit:'mS/cm',color:'#55EFC4',store:'cond',cumul:false},
+  {key:'Pressure',label:'Pressure',unit:'bar',color:'#A29BFE',store:'pres',cumul:false}
 ];
-const RUN_COLORS=['#1D9E75','#D85A30','#534AB7','#EF9F27','#D4537E','#378ADD','#BA7517','#639922'];
+const RUN_COLORS=['#6C5CE7','#E17055','#00B894','#F6A623','#E84393','#0984E3','#FDCB6E','#55EFC4'];
 
-async function apiFetch(params){if(!scriptUrl)return null;const r=await fetch(scriptUrl+'?'+new URLSearchParams(params));return r.json();}
-async function apiPost(body){if(!scriptUrl)return null;const r=await fetch(scriptUrl,{method:'POST',body:JSON.stringify(body)});return r.json();}
+function setNav(el){document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));el.classList.add('active');}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
 
-async function loadAllRuns(){
+function switchSite(site){
+  currentSite=site;
+  SITES.forEach(s=>g(s).classList.toggle('active',s===site));
+  document.querySelectorAll('.site-tab').forEach((t,i)=>t.classList.toggle('active',SITES[i]===site));
+  g('topbar-title').textContent=site.charAt(0).toUpperCase()+site.slice(1);
+  setTimeout(()=>refreshAllCharts(site),60);
+}
+
+function goSubtab(tab){
+  currentTab=tab;
+  switchSubtab(currentSite,tab);
+  // highlight sidebar
+  ['log','charts','compare'].forEach(t=>g('nav-'+t)&&g('nav-'+t).classList.toggle('active',t===tab));
+  ['nav-eternis','nav-sayaji'].forEach(id=>g(id)&&g(id).classList.remove('active'));
+}
+
+function switchSubtab(site,tab){
+  ['log','charts','compare'].forEach(t=>{
+    const s=g(`${site}-sub-${t}`);const p=g(`${site}-panel-${t}`);
+    if(s)s.classList.toggle('active',t===tab);
+    if(p)p.classList.toggle('active',t===tab);
+  });
+  if(tab==='charts')setTimeout(()=>refreshAllCharts(site),60);
+  if(tab==='compare')setTimeout(()=>renderCompare(site),60);
+}
+
+// ── API ───────────────────────────────────────────────────
+async function apiFetch(params){if(!scriptUrl)return null;try{const r=await fetch(scriptUrl+'?'+new URLSearchParams(params));return await r.json();}catch(e){return null;}}
+async function apiPost(body){if(!scriptUrl)return null;try{const r=await fetch(scriptUrl,{method:'POST',body:JSON.stringify(body)});return await r.json();}catch(e){return null;}}
+
+async function loadAll(){
   for(const site of SITES){
-    try{
-      const data=await apiFetch({site,action:'read'});
-      if(!data||data.error){setSyncStatus('err','Error loading');return;}
-      store[site]=(data.runs||[]).map(mapRow);
-      renderTable(site);updateMetrics(site);refreshFeedFilter(site);refreshCmpSelectors(site);
-    }catch(e){setSyncStatus('err','Connection failed');return;}
+    const data=await apiFetch({site,action:'read'});
+    if(!data||data.error){setSyncStatus('err','Error loading');return;}
+    tpStore[site]=(data.timepoints||[]).map(mapTP);
+    renderRunList(site);updateMetrics(site);refreshCmpSelectors(site);
   }
   setSyncStatus('ok','Google Sheets connected');
 }
-function mapRow(row){
-  return{id:row._rowId,_rowId:row._rowId,date:row.Date||'',runId:row.RunID||'-',feed:row.Feedstock||'-',sdr:row.ReactorType||'-',
-    volt:row.Voltage!=null?String(row.Voltage):'',curr:row.Current!=null?String(row.Current):'',trig:row.Trigger!=null?String(row.Trigger):'',
-    elec:row.Electrolyte||'-',elec2:row.Electrode||'-',pvol:row.ProductionL!=null?String(row.ProductionL):'',
-    h2:row.H2pct!=null?String(row.H2pct):'',co2:row.CO2pct!=null?String(row.CO2pct):'',ch4:row.CH4pct!=null?String(row.CH4pct):'',
-    ph:row.pH!=null?String(row.pH):'',cond:row.Conductivity!=null?String(row.Conductivity):'',pres:row.Pressure!=null?String(row.Pressure):'',
-    tlc:row.TLC||'Not done',notes:row.Notes||'',photos:Array.isArray(row.Photos)?row.Photos:[]};
+
+function mapTP(row){
+  return{_rowId:row._rowId,runId:row.RunID||'',date:row.Date||'',reactor:row.ReactorType||'',
+    feed:row.Feedstock||'-',elec:row.Electrolyte||'-',elec2:row.Electrode||'-',
+    tp:row.Timepoint||'T0',tpIdx:Number(row.TimepointIndex)||0,
+    volt:row.Voltage!=null?String(row.Voltage):'',curr:row.Current!=null?String(row.Current):'',
+    trig:row.Trigger!=null?String(row.Trigger):'',pvol:row.ProductionL!=null?String(row.ProductionL):'',
+    h2:row.H2pct!=null?String(row.H2pct):'',co2:row.CO2pct!=null?String(row.CO2pct):'',
+    ch4:row.CH4pct!=null?String(row.CH4pct):'',ph:row.pH!=null?String(row.pH):'',
+    cond:row.Conductivity!=null?String(row.Conductivity):'',pres:row.Pressure!=null?String(row.Pressure):'',
+    tlc:row.TLC||'',notes:row.Notes||'',photos:Array.isArray(row.Photos)?row.Photos:[],
+    ended:row.RunEnded==='yes'};
 }
 
 const g=id=>document.getElementById(id);
 const gv=id=>{const el=g(id);return el?el.value.trim():'';};
 let toastTimer;
-function toast(msg,isErr=false){const el=g('toast');el.textContent=msg;el.className='show'+(isErr?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='',3000);}
+function toast(msg,isErr=false){const el=g('toast');el.textContent=msg;el.className='show'+(isErr?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='',3500);}
 function openLB(src,name){g('lb-img').src=src;g('lightbox-caption').textContent=name||'';g('lightbox').style.display='flex';}
 function closeLB(){g('lightbox').style.display='none';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
-function switchSite(site){SITES.forEach(s=>g(s).classList.toggle('active',s===site));document.querySelectorAll('.site-tab').forEach((t,i)=>t.classList.toggle('active',SITES[i]===site));setTimeout(()=>refreshAllCharts(site),60);}
-function switchSubtab(site,tab){
-  ['log','charts','compare'].forEach(t=>{g(`${site}-sub-${t}`).classList.toggle('active',t===tab);g(`${site}-panel-${t}`).classList.toggle('active',t===tab);});
-  if(tab==='charts')setTimeout(()=>refreshAllCharts(site),60);
-  if(tab==='compare')setTimeout(()=>renderCompare(site),60);
+
+// ── RUN HELPERS ───────────────────────────────────────────
+function makeRunId(date,reactor){return`${reactor} | ${date}`;}
+function getRunsForSite(site){
+  const runs={};
+  tpStore[site].forEach(tp=>{
+    if(!runs[tp.runId])runs[tp.runId]={runId:tp.runId,date:tp.date,reactor:tp.reactor,feed:tp.feed,elec:tp.elec,elec2:tp.elec2,timepoints:[],ended:false};
+    runs[tp.runId].timepoints.push(tp);
+    if(tp.ended)runs[tp.runId].ended=true;
+  });
+  return Object.values(runs).sort((a,b)=>a.date.localeCompare(b.date));
+}
+function runSummary(run){
+  const s={};
+  PARAMS.forEach(p=>{
+    const vals=run.timepoints.map(t=>t[p.store]).filter(v=>v!=='').map(Number).filter(v=>!isNaN(v));
+    s[p.store]=vals.length?(p.cumul?vals.reduce((a,b)=>a+b,0):vals.reduce((a,b)=>a+b,0)/vals.length):null;
+  });
+  return s;
 }
 
-function buildFeedSel(site){
-  const cfg=SITE_CFG[site];const opts=cfg.feedstockOpts.map(o=>`<option value="${o}">${o}</option>`).join('');
-  return `<select id="${site}-feed"><option value="">select</option>${opts}<option value="__new__">+ Add new</option></select>
-  <div class="new-opt-row" id="${site}-feed-new" style="display:none"><input type="text" id="${site}-feed-nv" placeholder="New feedstock"><button class="btn sm" onclick="addOpt('${site}','feed')">Add</button><button class="btn sm" onclick="cancelOpt('${site}','feed')">x</button></div>`;
-}
-function buildElecSel(site){
-  const cfg=SITE_CFG[site];const opts=cfg.electrolyteOpts.map(o=>`<option value="${o}">${o}</option>`).join('');
-  return `<select id="${site}-elec"><option value="">select</option>${opts}<option value="__new__">+ Add new</option></select>
-  <div class="new-opt-row" id="${site}-elec-new" style="display:none"><input type="text" id="${site}-elec-nv" placeholder="New type"><button class="btn sm" onclick="addOpt('${site}','elec')">Add</button><button class="btn sm" onclick="cancelOpt('${site}','elec')">x</button></div>`;
-}
+// ── SELECT HELPERS ────────────────────────────────────────
+function buildFeedSel(site){const cfg=SITE_CFG[site];const opts=cfg.feedstockOpts.map(o=>`<option value="${o}">${o}</option>`).join('');return`<select id="${site}-feed"><option value="">select</option>${opts}<option value="__new__">+ Add new</option></select><div class="new-opt-row" id="${site}-feed-new" style="display:none"><input type="text" id="${site}-feed-nv" placeholder="New feedstock"><button class="btn sm" onclick="addOpt('${site}','feed')">Add</button><button class="btn sm" onclick="cancelOpt('${site}','feed')">x</button></div>`;}
+function buildElecSel(site){const cfg=SITE_CFG[site];const opts=cfg.electrolyteOpts.map(o=>`<option value="${o}">${o}</option>`).join('');return`<select id="${site}-elec"><option value="">select</option>${opts}<option value="__new__">+ Add new</option></select><div class="new-opt-row" id="${site}-elec-new" style="display:none"><input type="text" id="${site}-elec-nv" placeholder="New type"><button class="btn sm" onclick="addOpt('${site}','elec')">Add</button><button class="btn sm" onclick="cancelOpt('${site}','elec')">x</button></div>`;}
 function addOpt(site,field){const val=gv(`${site}-${field}-nv`);if(!val)return;const sel=g(`${site}-${field}`);const o=document.createElement('option');o.value=val;o.textContent=val;sel.insertBefore(o,sel.querySelector('option[value="__new__"]'));sel.value=val;SITE_CFG[site][field==='feed'?'feedstockOpts':'electrolyteOpts'].push(val);g(`${site}-${field}-nv`).value='';g(`${site}-${field}-new`).style.display='none';}
 function cancelOpt(site,field){g(`${site}-${field}`).value='';g(`${site}-${field}-new`).style.display='none';}
 function watchSels(site){['feed','elec'].forEach(f=>{const sel=g(`${site}-${f}`);if(!sel)return;sel.addEventListener('change',()=>{const row=g(`${site}-${f}-new`);if(sel.value==='__new__'){row.style.display='flex';sel.value='';}else row.style.display='none';});});}
 
+// ── BUILD PANEL ───────────────────────────────────────────
 function buildPanel(site){
   const cfg=SITE_CFG[site];
   const pOpts=PARAMS.map(p=>`<option value="${p.key}">${p.label}</option>`).join('');
   g(site).innerHTML=`
-  <div class="metric-row">
-    <div class="metric"><div class="metric-label">Total runs</div><div class="metric-value" id="${site}-m-runs">0</div></div>
-    <div class="metric"><div class="metric-label">Avg H2 %</div><div class="metric-value green" id="${site}-m-h2">-</div></div>
-    <div class="metric"><div class="metric-label">Avg voltage</div><div class="metric-value amber" id="${site}-m-volt">-</div></div>
-    <div class="metric"><div class="metric-label">Total production</div><div class="metric-value sm" id="${site}-m-prod">-</div></div>
-    <div class="metric"><div class="metric-label">Last trigger</div><div class="metric-value sm" id="${site}-m-trig">-</div></div>
+  <div class="site-tabs">
+    <div class="site-tab active" onclick="switchSite('eternis')">Eternis</div>
+    <div class="site-tab" onclick="switchSite('sayaji')">Sayaji</div>
   </div>
+
+  <div class="metric-row">
+    <div class="metric purple"><div class="metric-icon purple">&#128202;</div><div class="metric-label">Total runs</div><div class="metric-value accent" id="${site}-m-runs">0</div><div class="metric-sub">all time</div></div>
+    <div class="metric green"><div class="metric-icon green">&#129521;</div><div class="metric-label">Avg H2 %</div><div class="metric-value green" id="${site}-m-h2">-</div><div class="metric-sub">across timepoints</div></div>
+    <div class="metric amber"><div class="metric-icon amber">&#9889;</div><div class="metric-label">Avg Voltage</div><div class="metric-value amber" id="${site}-m-volt">-</div><div class="metric-sub">all runs</div></div>
+    <div class="metric blue"><div class="metric-icon blue">&#128167;</div><div class="metric-label">Total Production</div><div class="metric-value" id="${site}-m-prod">-</div><div class="metric-sub">cumulative</div></div>
+    <div class="metric"><div class="metric-icon purple">&#128994;</div><div class="metric-label">Active Run</div><div class="metric-value sm" id="${site}-m-active">None</div><div class="metric-sub">current</div></div>
+  </div>
+
+  <div id="${site}-active-banner" style="display:none" class="active-run-banner">
+    <div><div class="active-run-title" id="${site}-banner-title">Run active</div><div class="active-run-sub" id="${site}-banner-sub"></div></div>
+    <button class="btn end-run" onclick="endRun('${site}')">&#9632; End run</button>
+  </div>
+
   <div class="card">
-    <div class="card-title">Log a new run <span style="font-size:11px;color:var(--text3);font-weight:400">- save each reactor separately on the same date</span></div>
-    <div class="section-label">Run info</div>
+    <div class="card-title">Log timepoint <span class="card-title-sub">Fill run identity once per run — carried forward automatically</span></div>
+    <div class="section-label">Run identity</div>
     <div class="form-grid">
-      <div class="form-group"><label>Run ID / label</label><input type="text" id="${site}-runid" placeholder="Run 12..."></div>
       <div class="form-group"><label>Date</label><input type="date" id="${site}-date"></div>
-      <div class="form-group"><label>Feedstock</label>${buildFeedSel(site)}</div>
       <div class="form-group"><label>${cfg.reactorLabel} type</label><input type="text" id="${site}-sdr" placeholder="${cfg.reactorPH}"></div>
-    </div>
-    <hr class="divider">
-    <div class="section-label">Electrochemical parameters</div>
-    <div class="form-grid">
-      <div class="form-group"><label>Voltage (V)</label><input type="number" step="0.01" id="${site}-volt" placeholder="13.68"></div>
-      <div class="form-group"><label>Current (A)</label><input type="number" step="0.01" id="${site}-curr" placeholder="40.00"></div>
-      <div class="form-group"><label>Trigger</label><input type="number" id="${site}-trig" placeholder="234"></div>
+      <div class="form-group"><label>Feedstock</label>${buildFeedSel(site)}</div>
       <div class="form-group"><label>${cfg.electrolyteLabel}</label>${buildElecSel(site)}</div>
       <div class="form-group"><label>Electrode material</label><input type="text" id="${site}-elec2" placeholder="Carbon felt..."></div>
     </div>
     <hr class="divider">
-    <div class="section-label">Production and gas composition</div>
+    <div class="section-label">Timepoint data</div>
     <div class="form-grid">
-      <div class="form-group"><label>Production volume (L)</label><input type="number" step="0.001" id="${site}-pvol" placeholder="355.469"></div>
+      <div class="form-group"><label>Timepoint</label><input type="text" id="${site}-tp" placeholder="T0, T1, T5..."></div>
+      <div class="form-group"><label>Voltage (V)</label><input type="number" step="0.01" id="${site}-volt" placeholder="13.68"></div>
+      <div class="form-group"><label>Current (A)</label><input type="number" step="0.01" id="${site}-curr" placeholder="40.00"></div>
+      <div class="form-group"><label>Trigger</label><input type="number" id="${site}-trig" placeholder="234"></div>
+      <div class="form-group"><label>Production (L)</label><input type="number" step="0.001" id="${site}-pvol" placeholder="355.469"></div>
       <div class="form-group"><label>H2 (%)</label><input type="number" step="0.001" id="${site}-h2" placeholder="54.244"></div>
       <div class="form-group"><label>CO2 (%)</label><input type="number" step="0.001" id="${site}-co2" placeholder="28.898"></div>
-      <div class="form-group"><label>CH4 (%) optional</label><input type="number" step="0.001" id="${site}-ch4" placeholder="-"></div>
-    </div>
-    <hr class="divider">
-    <div class="section-label">Sensor readings</div>
-    <div class="form-grid">
+      <div class="form-group"><label>CH4 (%) opt.</label><input type="number" step="0.001" id="${site}-ch4"></div>
       <div class="form-group"><label>pH</label><input type="number" step="0.01" id="${site}-ph" placeholder="7.2"></div>
       <div class="form-group"><label>Conductivity (mS/cm)</label><input type="number" step="0.01" id="${site}-cond" placeholder="8.5"></div>
-      <div class="form-group"><label>TLC result</label><select id="${site}-tlc"><option value="">select</option><option>Pass</option><option>Marginal</option><option>Fail</option><option>Not done</option></select></div>
-      <div class="form-group"><label>Pressure (bar) optional</label><input type="number" step="0.01" id="${site}-pres" placeholder="1.05"></div>
+      <div class="form-group"><label>Pressure (bar)</label><input type="number" step="0.01" id="${site}-pres"></div>
+      <div class="form-group"><label>TLC result</label><select id="${site}-tlc"><option value="">-</option><option>Pass</option><option>Marginal</option><option>Fail</option><option>Not done</option></select></div>
     </div>
-    <hr class="divider">
-    <div class="section-label">Photos - TLC strip, pH meter, conductivity meter</div>
     <div class="upload-zone" onclick="g('${site}-imgs').click()">
-      Tap to attach photos - click thumbnail to view full size
+      &#128247; Tap to attach photos &nbsp;&middot;&nbsp; TLC strip, pH meter, conductivity meter
       <input type="file" id="${site}-imgs" multiple accept="image/*" style="display:none" onchange="previewImgs('${site}')">
     </div>
     <div class="img-previews" id="${site}-previews"></div>
-    <hr class="divider">
-    <div class="section-label">Operator notes</div>
-    <div class="form-group"><textarea id="${site}-notes" placeholder="Observations, anomalies, maintenance..."></textarea></div>
+    <div class="form-group" style="margin-top:12px"><textarea id="${site}-notes" placeholder="Observations, anomalies, maintenance..."></textarea></div>
     <div class="btn-row">
-      <button class="btn primary" id="${site}-save-btn" onclick="saveRun('${site}')">Save this run</button>
-      <button class="btn ghost" onclick="saveAndAnother('${site}')">Save + log another reactor same date</button>
-      <button class="btn" onclick="clearForm('${site}')">Clear</button>
+      <button class="btn primary" id="${site}-save-btn" onclick="saveTimepoint('${site}')">&#10003; Save timepoint</button>
+      <button class="btn end-run" onclick="endRun('${site}')">&#9632; End run</button>
+      <button class="btn" onclick="clearTpForm('${site}')">Clear</button>
     </div>
   </div>
+
   <div class="subtabs">
-    <div class="subtab active" id="${site}-sub-log" onclick="switchSubtab('${site}','log')">Run log</div>
-    <div class="subtab" id="${site}-sub-charts" onclick="switchSubtab('${site}','charts')">Charts</div>
-    <div class="subtab" id="${site}-sub-compare" onclick="switchSubtab('${site}','compare')">Compare runs</div>
+    <div class="subtab active" id="${site}-sub-log" onclick="switchSubtab('${site}','log');goSubtab('log')">Run log</div>
+    <div class="subtab" id="${site}-sub-charts" onclick="switchSubtab('${site}','charts');goSubtab('charts')">Charts</div>
+    <div class="subtab" id="${site}-sub-compare" onclick="switchSubtab('${site}','compare');goSubtab('compare')">Compare runs</div>
   </div>
+
+  <!-- LOG -->
   <div class="subpanel active" id="${site}-panel-log">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-      <div class="filter-row" style="flex:1;margin:0">
-        <input type="text" id="${site}-search" placeholder="Search..." oninput="renderTable('${site}')">
-        <select id="${site}-f-tlc" onchange="renderTable('${site}')"><option value="">All TLC</option><option>Pass</option><option>Marginal</option><option>Fail</option><option>Not done</option></select>
-        <select id="${site}-f-feed" onchange="renderTable('${site}')"><option value="">All feedstocks</option></select>
-      </div>
-      <button class="btn sm" onclick="exportCSV('${site}')">Export CSV</button>
+    <div class="filter-row">
+      <input type="text" id="${site}-search" placeholder="Search runs..." oninput="renderRunList('${site}')">
+      <select id="${site}-f-ended" onchange="renderRunList('${site}')"><option value="">All runs</option><option value="active">Active</option><option value="ended">Ended</option></select>
+      <button class="btn sm" onclick="exportCSV('${site}')">&#11015; Export CSV</button>
     </div>
-    <div class="empty-state" id="${site}-empty">No runs logged yet</div>
-    <div class="table-wrap"><table class="runs-table" id="${site}-table" style="display:none">
-      <thead><tr><th>Date</th><th>Run ID</th><th>Feedstock</th><th>${cfg.reactorLabel}</th><th>V</th><th>A</th><th>Trig</th><th>Prod L</th><th>H2%</th><th>CO2%</th><th>pH</th><th>EC mS</th><th>Bar</th><th>TLC</th><th>${cfg.electrolyteLabel}</th><th>Electrode</th><th>Notes</th><th>Photos</th><th></th></tr></thead>
-      <tbody id="${site}-tbody"></tbody>
-    </table></div>
+    <div id="${site}-run-list"><div class="empty-state"><div class="e-icon">&#128203;</div>No runs yet</div></div>
   </div>
+
+  <!-- CHARTS -->
   <div class="subpanel" id="${site}-panel-charts">
-    <div style="font-size:11px;color:var(--text3);margin-bottom:14px">Most recent 30 runs, oldest to newest</div>
-    <div class="chart-grid">
-      <div class="chart-card"><div class="chart-label">H2 % over time</div><div style="position:relative;height:200px"><canvas id="${site}-c-h2"></canvas></div></div>
-      <div class="chart-card"><div class="chart-label">Production volume (L)</div><div style="position:relative;height:200px"><canvas id="${site}-c-pvol"></canvas></div></div>
-      <div class="chart-card"><div class="chart-label">Voltage and current</div><div style="position:relative;height:200px"><canvas id="${site}-c-vi"></canvas></div>
-        <div class="chart-legend"><span><span class="leg-dot" style="background:#EF9F27"></span>Voltage (V)</span><span><span class="leg-dot" style="background:#D85A30"></span>Current (A) dashed</span></div></div>
-      <div class="chart-card"><div class="chart-label">pH and conductivity</div><div style="position:relative;height:200px"><canvas id="${site}-c-phec"></canvas></div>
-        <div class="chart-legend"><span><span class="leg-dot" style="background:#D4537E"></span>pH</span><span><span class="leg-dot" style="background:#639922"></span>EC mS/cm dashed</span></div></div>
-    </div>
-    <div class="card" style="margin-top:0">
-      <div class="card-title">Custom parameter explorer</div>
-      <div class="explorer-grid">
-        <div class="form-group"><label>Y-axis</label><select id="${site}-exp-y" onchange="renderExplorer('${site}')">${pOpts}</select></div>
-        <div class="form-group"><label>X-axis</label><select id="${site}-exp-x" onchange="renderExplorer('${site}')"><option value="date">Date</option><option value="runIdx">Run number</option>${pOpts}</select></div>
-        <div class="form-group"><label>Chart type</label><select id="${site}-exp-type" onchange="renderExplorer('${site}')"><option value="line">Line</option><option value="bar">Bar</option><option value="scatter">Scatter</option></select></div>
-        <div class="form-group"><label>Colour by</label><select id="${site}-exp-grp" onchange="renderExplorer('${site}')"><option value="none">None</option><option value="feed">Feedstock</option><option value="tlc">TLC result</option></select></div>
+    <div class="card">
+      <div class="card-title">Within-run timepoint chart</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-end">
+        <div class="form-group" style="flex:2;min-width:180px"><label>Run</label><select id="${site}-chart-run" onchange="renderRunChart('${site}')"><option value="">select a run</option></select></div>
+        <div class="form-group" style="flex:1;min-width:140px"><label>Parameter</label><select id="${site}-chart-param" onchange="renderRunChart('${site}')">${pOpts}</select></div>
       </div>
-      <div style="position:relative;height:280px"><canvas id="${site}-c-exp"></canvas></div>
-      <div id="${site}-exp-leg" class="chart-legend" style="margin-top:10px"></div>
+      <div style="position:relative;height:240px"><canvas id="${site}-c-run"></canvas></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card"><div class="chart-label">H2 % — avg per run</div><div style="position:relative;height:190px"><canvas id="${site}-c-h2"></canvas></div></div>
+      <div class="chart-card"><div class="chart-label">Total production (L) per run</div><div style="position:relative;height:190px"><canvas id="${site}-c-pvol"></canvas></div></div>
+      <div class="chart-card"><div class="chart-label">Avg voltage per run</div><div style="position:relative;height:190px"><canvas id="${site}-c-volt"></canvas></div></div>
+      <div class="chart-card"><div class="chart-label">Total current per run</div><div style="position:relative;height:190px"><canvas id="${site}-c-curr"></canvas></div></div>
     </div>
   </div>
+
+  <!-- COMPARE -->
   <div class="subpanel" id="${site}-panel-compare">
     <div class="card">
-      <div class="card-title">Compare runs - overlay any runs on one chart</div>
-      <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Select up to 6 historical runs. Each gets its own colour across all parameter charts.</div>
-      <div class="compare-selectors" id="${site}-cmp-selectors"></div>
+      <div class="card-title">Compare runs</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Select up to 6 runs. Choose mode below.</div>
+      <div class="cmp-selectors" id="${site}-cmp-selectors"></div>
       <div class="btn-row" style="margin-top:0;margin-bottom:14px">
-        <button class="btn sm ghost" onclick="addCmpSlot('${site}')">+ Add another run</button>
-        <button class="btn sm" onclick="clearCmp('${site}')">Clear all</button>
+        <button class="btn sm ghost" onclick="addCmpSlot('${site}')">+ Add run</button>
+        <button class="btn sm" onclick="clearCmp('${site}')">Clear</button>
       </div>
       <div class="run-pills" id="${site}-cmp-pills"></div>
-      <div class="cmp-chart-wrap">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
-          <div class="cmp-chart-title" style="margin:0">Selected parameter overlay</div>
-          <div class="form-group" style="flex:1;min-width:150px;margin:0"><select id="${site}-cmp-param" onchange="renderCompare('${site}')">${pOpts}</select></div>
-        </div>
-        <div style="position:relative;height:260px"><canvas id="${site}-c-cmp-main"></canvas></div>
-        <div id="${site}-cmp-main-leg" class="chart-legend" style="margin-top:10px"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-end">
+        <div class="form-group" style="min-width:200px"><label>Compare mode</label>
+          <select id="${site}-cmp-mode" onchange="onModeChange('${site}')">
+            <option value="timepoints">Timepoint overlay (T0 to Tend)</option>
+            <option value="crossday">Cross-day at specific timepoint</option>
+            <option value="cumulative">Cumulative totals per run</option>
+          </select></div>
+        <div class="form-group" id="${site}-cmp-param-wrap" style="min-width:150px"><label>Parameter</label>
+          <select id="${site}-cmp-param" onchange="renderCompare('${site}')">${pOpts}</select></div>
+        <div class="form-group" id="${site}-cmp-tp-wrap" style="min-width:100px;display:none"><label>Timepoint</label>
+          <input type="text" id="${site}-cmp-tp" placeholder="T5" oninput="renderCompare('${site}')"></div>
       </div>
-      <div class="cmp-chart-wrap">
-        <div class="cmp-chart-title">All parameters side by side</div>
-        <div class="param-grid" id="${site}-cmp-param-grid"><div style="color:var(--text3);font-size:12px;padding:10px">Select runs above to see comparison.</div></div>
+      <div class="cmp-wrap">
+        <div class="cmp-title" id="${site}-cmp-chart-title">Overlay chart</div>
+        <div style="position:relative;height:280px"><canvas id="${site}-c-cmp-main"></canvas></div>
+        <div id="${site}-cmp-main-leg" class="chart-legend" style="margin-top:12px"></div>
+      </div>
+      <div class="cmp-wrap" id="${site}-cmp-allparams-wrap">
+        <div class="cmp-title">All parameters side by side</div>
+        <div class="param-grid" id="${site}-cmp-param-grid"><div style="color:var(--text3);font-size:12px;padding:10px">Select runs above.</div></div>
       </div>
     </div>
   </div>`;
+
   g(`${site}-date`).value=new Date().toISOString().split('T')[0];
-  const ey=g(`${site}-exp-y`);if(ey)ey.value='H2pct';
-  const cp=g(`${site}-cmp-param`);if(cp)cp.value='H2pct';
-  watchSels(site);
-  refreshCmpSelectors(site);
+  const cp=g(`${site}-chart-param`);if(cp)cp.value='H2pct';
+  const cmp=g(`${site}-cmp-param`);if(cmp)cmp.value='H2pct';
+  watchSels(site);refreshCmpSelectors(site);
 }
 
+// ── PHOTOS ────────────────────────────────────────────────
 function previewImgs(site){const files=g(`${site}-imgs`).files,wrap=g(`${site}-previews`);Array.from(files).forEach(f=>{const reader=new FileReader();reader.onload=e=>{const src=e.target.result;const div=document.createElement('div');div.className='img-thumb';div.innerHTML=`<img src="${src}" alt="${f.name}"><div class="img-label">${f.name}</div><button class="del">x</button>`;div.querySelector('img').onclick=()=>openLB(src,f.name);div.querySelector('.del').onclick=ev=>{ev.stopPropagation();div.remove();};wrap.appendChild(div);};reader.readAsDataURL(f);});}
 function collectPhotos(site){return Array.from(g(`${site}-previews`).querySelectorAll('.img-thumb img')).map(img=>({src:img.src,name:img.alt}));}
 
-async function saveRun(site){
+// ── SAVE TIMEPOINT ────────────────────────────────────────
+async function saveTimepoint(site){
   const btn=g(`${site}-save-btn`);btn.disabled=true;btn.innerHTML='<span class="spin"></span> Saving...';
-  const fv=f=>gv(`${site}-${f}`);const clean=v=>(['','__new__'].includes(v))?'-':(v||'-');
-  const run={id:Date.now(),date:fv('date')||new Date().toISOString().split('T')[0],runId:fv('runid')||'-',feed:clean(fv('feed')),sdr:fv('sdr')||'-',volt:fv('volt'),curr:fv('curr'),trig:fv('trig'),elec:clean(fv('elec')),elec2:fv('elec2')||'-',pvol:fv('pvol'),h2:fv('h2'),co2:fv('co2'),ch4:fv('ch4'),ph:fv('ph'),cond:fv('cond'),pres:fv('pres'),tlc:fv('tlc')||'Not done',notes:fv('notes'),photos:collectPhotos(site)};
-  if(scriptUrl){try{const res=await apiPost({site,run:{RunID:run.runId==='-'?'':run.runId,Date:run.date,Feedstock:run.feed==='-'?'':run.feed,ReactorType:run.sdr==='-'?'':run.sdr,Voltage:run.volt?parseFloat(run.volt):'',Current:run.curr?parseFloat(run.curr):'',Trigger:run.trig?parseFloat(run.trig):'',Electrolyte:run.elec==='-'?'':run.elec,Electrode:run.elec2==='-'?'':run.elec2,ProductionL:run.pvol?parseFloat(run.pvol):'',H2pct:run.h2?parseFloat(run.h2):'',CO2pct:run.co2?parseFloat(run.co2):'',CH4pct:run.ch4?parseFloat(run.ch4):'',pH:run.ph?parseFloat(run.ph):'',Conductivity:run.cond?parseFloat(run.cond):'',Pressure:run.pres?parseFloat(run.pres):'',TLC:run.tlc,Notes:run.notes,Photos:run.photos}});if(res&&res.rowId){run._rowId=res.rowId;setSyncStatus('ok','Google Sheets connected');}else throw new Error();}catch(e){toast('Saved locally - Sheets sync failed',true);setSyncStatus('err','Sync error');}}
-  store[site].push(run);renderTable(site);updateMetrics(site);refreshFeedFilter(site);refreshCmpSelectors(site);refreshAllCharts(site);clearForm(site);
-  toast(scriptUrl?'Run saved to Google Sheets':'Run saved locally');
-  btn.disabled=false;btn.innerHTML='Save this run';return run;
+  const fv=f=>gv(`${site}-${f}`);
+  const clean=v=>(['','__new__'].includes(v))?'-':(v||'-');
+  const date=fv('date')||new Date().toISOString().split('T')[0];
+  const reactor=fv('sdr')||'-';
+  const runId=makeRunId(date,reactor);
+  const tp=fv('tp')||'T0';
+  const ar=activeRun[site];
+  const feed=clean(fv('feed'))||(ar?.feed||'-');
+  const elec=clean(fv('elec'))||(ar?.electrolyte||'-');
+  const elec2=fv('elec2')||(ar?.electrode||'-');
+  const tpIdx=tpStore[site].filter(t=>t.runId===runId).length;
+  activeRun[site]={runId,date,reactor,feed,electrolyte:elec,electrode:elec2,tpCount:tpIdx+1};
+  updateActiveBanner(site);
+  const tpObj={id:Date.now(),runId,date,reactor,feed,elec,elec2,tp,tpIdx,
+    volt:fv('volt'),curr:fv('curr'),trig:fv('trig'),pvol:fv('pvol'),
+    h2:fv('h2'),co2:fv('co2'),ch4:fv('ch4'),ph:fv('ph'),cond:fv('cond'),pres:fv('pres'),
+    tlc:fv('tlc')||'',notes:fv('notes'),photos:collectPhotos(site),ended:false};
+  if(scriptUrl){
+    try{
+      const res=await apiPost({site,timepoint:{RunID:runId,Date:date,ReactorType:reactor,
+        Feedstock:feed==='-'?'':feed,Electrolyte:elec==='-'?'':elec,Electrode:elec2==='-'?'':elec2,
+        Timepoint:tp,TimepointIndex:tpIdx,
+        Voltage:tpObj.volt?parseFloat(tpObj.volt):'',Current:tpObj.curr?parseFloat(tpObj.curr):'',
+        Trigger:tpObj.trig?parseFloat(tpObj.trig):'',ProductionL:tpObj.pvol?parseFloat(tpObj.pvol):'',
+        H2pct:tpObj.h2?parseFloat(tpObj.h2):'',CO2pct:tpObj.co2?parseFloat(tpObj.co2):'',
+        CH4pct:tpObj.ch4?parseFloat(tpObj.ch4):'',pH:tpObj.ph?parseFloat(tpObj.ph):'',
+        Conductivity:tpObj.cond?parseFloat(tpObj.cond):'',Pressure:tpObj.pres?parseFloat(tpObj.pres):'',
+        TLC:tpObj.tlc,Notes:tpObj.notes,Photos:tpObj.photos,RunEnded:''}});
+      if(res&&res.rowId){tpObj._rowId=res.rowId;setSyncStatus('ok','Google Sheets connected');}
+      else throw new Error();
+    }catch(e){toast('Saved locally — sync failed',true);setSyncStatus('err','Sync error');}
+  }
+  tpStore[site].push(tpObj);
+  clearTpForm(site,{keepMeta:true,date,reactor,feed,elec,elec2});
+  g(`${site}-tp`).value=`T${tpIdx+1}`;
+  renderRunList(site);updateMetrics(site);refreshRunChart(site);refreshAllCharts(site);refreshCmpSelectors(site);
+  toast(`${tp} saved — ${runId}`);
+  btn.disabled=false;btn.innerHTML='&#10003; Save timepoint';
 }
-async function saveAndAnother(site){const savedDate=gv(`${site}-date`);await saveRun(site);g(`${site}-date`).value=savedDate;g(`${site}-sdr`).focus();g(`${site}-runid`).value='';toast('Saved - enter next reactor details');}
-function clearForm(site){['runid','volt','curr','trig','elec2','pvol','h2','co2','ch4','ph','cond','pres','notes'].forEach(f=>{const el=g(`${site}-${f}`);if(el)el.value='';});['feed','elec','tlc'].forEach(f=>{const el=g(`${site}-${f}`);if(el)el.value='';});['feed','elec'].forEach(f=>{const r=g(`${site}-${f}-new`);if(r)r.style.display='none';});g(`${site}-previews`).innerHTML='';g(`${site}-date`).value=new Date().toISOString().split('T')[0];}
 
-function refreshFeedFilter(site){const sel=g(`${site}-f-feed`);if(!sel)return;const feeds=[...new Set(store[site].map(r=>r.feed).filter(f=>f&&f!=='-'))];const cur=sel.value;sel.innerHTML=`<option value="">All feedstocks</option>`+feeds.map(f=>`<option value="${f}">${f}</option>`).join('');if(feeds.includes(cur))sel.value=cur;}
-function renderTable(site){
-  const search=(gv(`${site}-search`)||'').toLowerCase(),fTlc=gv(`${site}-f-tlc`),fFeed=gv(`${site}-f-feed`);
-  const rows=store[site].filter(r=>{const hay=[r.date,r.runId,r.feed,r.sdr,r.tlc,r.notes,r.elec,r.elec2].join(' ').toLowerCase();return(!search||hay.includes(search))&&(!fTlc||r.tlc===fTlc)&&(!fFeed||r.feed===fFeed);}).slice().reverse();
-  const tbody=g(`${site}-tbody`),table=g(`${site}-table`),empty=g(`${site}-empty`);
-  if(!rows.length){table.style.display='none';empty.style.display='block';return;}
-  table.style.display='table';empty.style.display='none';
-  const fmt=v=>v?parseFloat(v):'';
-  tbody.innerHTML=rows.map(r=>{const tlcCls=r.tlc==='Pass'?'green':r.tlc==='Fail'?'red':r.tlc==='Marginal'?'amber':'gray';const photos=r.photos&&r.photos.length?`<div class="thumb-row">${r.photos.map(p=>`<img class="thumb-sm" src="${p.src}" title="${p.name}" alt="${p.name}" onclick="openLB('${p.src}','${p.name}')">`).join('')}</div>`:'<span style="color:var(--text3)">-</span>';return`<tr><td style="white-space:nowrap">${r.date}</td><td><strong>${r.runId}</strong></td><td>${r.feed}</td><td>${r.sdr}</td><td>${r.volt?fmt(r.volt).toFixed(2)+'V':'-'}</td><td>${r.curr?fmt(r.curr).toFixed(2)+'A':'-'}</td><td>${r.trig||'-'}</td><td>${r.pvol?fmt(r.pvol).toFixed(2):'-'}</td><td style="color:var(--green);font-weight:700">${r.h2?fmt(r.h2).toFixed(2)+'%':'-'}</td><td>${r.co2?fmt(r.co2).toFixed(2)+'%':'-'}</td><td>${r.ph||'-'}</td><td>${r.cond?r.cond+' mS':'-'}</td><td>${r.pres?r.pres+' bar':'-'}</td><td><span class="badge ${tlcCls}">${r.tlc||'-'}</span></td><td style="font-size:11px">${r.elec}</td><td style="font-size:11px">${r.elec2}</td><td style="max-width:140px;white-space:pre-wrap;font-size:11px;color:var(--text2)">${r.notes||'-'}</td><td>${photos}</td><td><button class="btn sm danger" onclick="deleteRun('${site}',${r.id})">del</button></td></tr>`;}).join('');
+function clearTpForm(site,opts={}){
+  ['volt','curr','trig','pvol','h2','co2','ch4','ph','cond','pres','notes'].forEach(f=>{const el=g(`${site}-${f}`);if(el)el.value='';});
+  g(`${site}-tlc`).value='';g(`${site}-previews`).innerHTML='';
+  if(!opts.keepMeta){
+    ['sdr','elec2'].forEach(f=>{const el=g(`${site}-${f}`);if(el)el.value='';});
+    ['feed','elec'].forEach(f=>{const el=g(`${site}-${f}`);if(el)el.value='';});
+    ['feed','elec'].forEach(f=>{const r=g(`${site}-${f}-new`);if(r)r.style.display='none';});
+    g(`${site}-tp`).value='T0';
+    g(`${site}-date`).value=new Date().toISOString().split('T')[0];
+  } else {
+    if(opts.date)g(`${site}-date`).value=opts.date;
+    if(opts.reactor)g(`${site}-sdr`).value=opts.reactor;
+    if(opts.elec2)g(`${site}-elec2`).value=opts.elec2;
+  }
 }
-async function deleteRun(site,id){const run=store[site].find(r=>r.id===id);if(!run||!confirm(`Delete run ${run.runId} (${run.date})?`))return;if(scriptUrl&&run._rowId)await apiFetch({site,action:'delete',rowId:run._rowId});store[site]=store[site].filter(r=>r.id!==id);renderTable(site);updateMetrics(site);refreshAllCharts(site);refreshCmpSelectors(site);}
-function updateMetrics(site){const runs=store[site];g(`${site}-m-runs`).textContent=runs.length;const h2s=runs.filter(r=>r.h2).map(r=>parseFloat(r.h2));g(`${site}-m-h2`).textContent=h2s.length?(h2s.reduce((a,b)=>a+b,0)/h2s.length).toFixed(1)+'%':'-';const vs=runs.filter(r=>r.volt).map(r=>parseFloat(r.volt));g(`${site}-m-volt`).textContent=vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(2)+'V':'-';const ps=runs.filter(r=>r.pvol).map(r=>parseFloat(r.pvol));g(`${site}-m-prod`).textContent=ps.length?ps.reduce((a,b)=>a+b,0).toFixed(1)+'L':'-';const ts=runs.filter(r=>r.trig).map(r=>parseInt(r.trig));g(`${site}-m-trig`).textContent=ts.length?ts[ts.length-1]:'-';}
-function exportCSV(site){const cfg=SITE_CFG[site];const cols=['Date','Run ID','Feedstock',cfg.reactorLabel,'Voltage(V)','Current(A)','Trigger','Production(L)','H2(%)','CO2(%)','CH4(%)','pH','Conductivity(mS)','Pressure(bar)','TLC',cfg.electrolyteLabel,'Electrode','Notes'];const rows=store[site].map(r=>[r.date,r.runId,r.feed,r.sdr,r.volt,r.curr,r.trig,r.pvol,r.h2,r.co2,r.ch4,r.ph,r.cond,r.pres,r.tlc,r.elec,r.elec2,`"${(r.notes||'').replace(/"/g,'""')}"`]);const csv=[cols,...rows].map(r=>r.join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=`ossus_${site}_${new Date().toISOString().split('T')[0]}.csv`;a.click();}
 
-// Compare
+// ── END RUN ───────────────────────────────────────────────
+async function endRun(site){
+  const ar=activeRun[site];
+  const runs=getRunsForSite(site);
+  let runId=ar?ar.runId:null;
+  if(!runId){const unended=runs.filter(r=>!r.ended);if(!unended.length){toast('No active runs to end',true);return;}runId=unended[unended.length-1].runId;}
+  await endRunById(site,runId);
+}
+async function endRunById(site,runId){
+  tpStore[site].filter(t=>t.runId===runId).forEach(t=>t.ended=true);
+  if(activeRun[site]&&activeRun[site].runId===runId)activeRun[site]=null;
+  updateActiveBanner(site);
+  if(scriptUrl)await apiFetch({site,action:'endrun',runId:encodeURIComponent(runId)});
+  renderRunList(site);updateMetrics(site);refreshAllCharts(site);refreshCmpSelectors(site);
+  toast(`Run ended: ${runId}`);
+}
+function updateActiveBanner(site){
+  const ar=activeRun[site];
+  const banner=g(`${site}-active-banner`);
+  if(ar){
+    banner.style.display='flex';
+    g(`${site}-banner-title`).textContent=`Active: ${ar.runId}`;
+    g(`${site}-banner-sub`).textContent=`${ar.tpCount} timepoints logged`;
+    g(`${site}-m-active`).textContent=ar.reactor||'Active';
+  } else {
+    banner.style.display='none';
+    g(`${site}-m-active`).textContent='None';
+  }
+}
+
+// ── RUN LIST ──────────────────────────────────────────────
+function renderRunList(site){
+  const search=(gv(`${site}-search`)||'').toLowerCase();
+  const fEnded=gv(`${site}-f-ended`);
+  const runs=getRunsForSite(site).filter(r=>{
+    const hay=[r.runId,r.date,r.reactor,r.feed].join(' ').toLowerCase();
+    return(!search||hay.includes(search))&&(!fEnded||(fEnded==='ended'&&r.ended)||(fEnded==='active'&&!r.ended));
+  }).reverse();
+  const wrap=g(`${site}-run-list`);
+  if(!runs.length){wrap.innerHTML='<div class="empty-state"><div class="e-icon">&#128203;</div>No runs yet</div>';return;}
+  wrap.innerHTML=runs.map(run=>{
+    const s=runSummary(run);
+    const tpLabels=run.timepoints.slice().sort((a,b)=>a.tpIdx-b.tpIdx).map(t=>t.tp).join(', ');
+    const photos=run.timepoints.flatMap(t=>t.photos||[]);
+    return`<div class="run-summary">
+      <div class="run-summary-title">
+        <strong>${run.reactor}</strong> &nbsp;&middot;&nbsp; ${run.date}
+        <span class="badge ${run.ended?'blue':'purple'}">${run.ended?'Ended':'Active'}</span>
+        <span style="font-size:11px;color:var(--text3);font-weight:400">${run.timepoints.length} pts: ${tpLabels}</span>
+        ${!run.ended?`<button class="btn sm end-run" style="margin-left:auto" onclick="endRunById('${site}','${run.runId.replace(/'/g,"\\'")}')">&#9632; End run</button>`:''}
+      </div>
+      <div class="run-summary-grid">
+        <div class="run-summary-item"><strong style="color:var(--green)">${s.h2!=null?s.h2.toFixed(1)+'%':'-'}</strong>Avg H2</div>
+        <div class="run-summary-item"><strong style="color:var(--accent)">${s.pvol!=null?s.pvol.toFixed(1)+'L':'-'}</strong>Total prod.</div>
+        <div class="run-summary-item"><strong style="color:var(--amber)">${s.volt!=null?s.volt.toFixed(2)+'V':'-'}</strong>Avg voltage</div>
+        <div class="run-summary-item"><strong style="color:var(--red)">${s.curr!=null?s.curr.toFixed(1)+'A':'-'}</strong>Total current</div>
+        <div class="run-summary-item"><strong>${s.ph!=null?s.ph.toFixed(2):'-'}</strong>Avg pH</div>
+        <div class="run-summary-item"><strong>${s.cond!=null?s.cond.toFixed(2):'-'}</strong>Avg EC</div>
+        <div class="run-summary-item"><strong>${run.feed}</strong>Feedstock</div>
+        <div class="run-summary-item"><strong>${run.elec}</strong>Electrolyte</div>
+      </div>
+      ${photos.length?`<div class="thumb-row" style="margin-top:10px">${photos.slice(0,8).map(p=>`<img class="thumb-sm" src="${p.src}" title="${p.name}" onclick="openLB('${p.src}','${p.name}')">`).join('')}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function updateMetrics(site){
+  const runs=getRunsForSite(site);
+  g(`${site}-m-runs`).textContent=runs.length;
+  const allH2=runs.flatMap(r=>r.timepoints.map(t=>t.h2).filter(v=>v!=='').map(Number)).filter(v=>!isNaN(v));
+  g(`${site}-m-h2`).textContent=allH2.length?(allH2.reduce((a,b)=>a+b,0)/allH2.length).toFixed(1)+'%':'-';
+  const allVolt=runs.flatMap(r=>r.timepoints.map(t=>t.volt).filter(v=>v!=='').map(Number)).filter(v=>!isNaN(v));
+  g(`${site}-m-volt`).textContent=allVolt.length?(allVolt.reduce((a,b)=>a+b,0)/allVolt.length).toFixed(2)+'V':'-';
+  const sums=runs.map(r=>runSummary(r).pvol).filter(v=>v!=null);
+  g(`${site}-m-prod`).textContent=sums.length?sums.reduce((a,b)=>a+b,0).toFixed(1)+'L':'-';
+}
+
+function exportCSV(site){
+  const cols=['RunID','Date','Reactor','Timepoint','Feedstock','Electrolyte','Electrode','Voltage(V)','Current(A)','Trigger','Production(L)','H2(%)','CO2(%)','CH4(%)','pH','Conductivity(mS)','Pressure(bar)','TLC','Notes','RunEnded'];
+  const rows=tpStore[site].map(t=>[t.runId,t.date,t.reactor,t.tp,t.feed,t.elec,t.elec2,t.volt,t.curr,t.trig,t.pvol,t.h2,t.co2,t.ch4,t.ph,t.cond,t.pres,t.tlc,`"${(t.notes||'').replace(/"/g,'""')}"`,t.ended?'yes':'']);
+  const csv=[cols,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=`ossus_${site}_${new Date().toISOString().split('T')[0]}.csv`;a.click();
+}
+
+// ── CHARTS ────────────────────────────────────────────────
+const baseOpts=(yLabel='',color='#6C5CE7')=>({
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label||''}: ${typeof ctx.parsed.y==='number'?ctx.parsed.y.toFixed(2):ctx.parsed.y}`}}},
+  scales:{x:{ticks:{font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:12},grid:{color:'rgba(108,92,231,0.06)'}},y:{ticks:{font:{size:10}},grid:{color:'rgba(108,92,231,0.06)'},title:{display:!!yLabel,text:yLabel,font:{size:10},color:'rgba(108,92,231,0.6)'}}}
+});
+function mkChart(id,type,data,opts){if(chartRefs[id]){chartRefs[id].destroy();delete chartRefs[id];}const canvas=g(id);if(!canvas)return;chartRefs[id]=new Chart(canvas,{type,data,options:opts});}
+
+function refreshRunChart(site){
+  const sel=g(`${site}-chart-run`);if(!sel)return;
+  const runs=getRunsForSite(site);
+  const cur=sel.value;
+  sel.innerHTML='<option value="">select a run</option>'+runs.map(r=>`<option value="${r.runId}">${r.date} — ${r.reactor} (${r.timepoints.length} pts)</option>`).join('');
+  if(cur)sel.value=cur;
+  renderRunChart(site);
+}
+function renderRunChart(site){
+  const runId=gv(`${site}-chart-run`);
+  const paramKey=gv(`${site}-chart-param`)||'H2pct';
+  const p=PARAMS.find(x=>x.key===paramKey)||PARAMS[0];
+  if(!runId){mkChart(`${site}-c-run`,'line',{labels:[],datasets:[]},baseOpts(p.label,p.color));return;}
+  const run=getRunsForSite(site).find(r=>r.runId===runId);if(!run)return;
+  const sorted=run.timepoints.slice().sort((a,b)=>a.tpIdx-b.tpIdx);
+  mkChart(`${site}-c-run`,'line',{
+    labels:sorted.map(t=>t.tp),
+    datasets:[{label:p.label,data:sorted.map(t=>t[p.store]?parseFloat(t[p.store]):null),
+      borderColor:p.color,backgroundColor:p.color+'22',tension:.4,pointRadius:5,pointBackgroundColor:p.color,spanGaps:true,fill:true,borderWidth:2.5}]
+  },{...baseOpts(p.label,p.color)});
+}
+
+function refreshAllCharts(site){
+  refreshRunChart(site);
+  const runs=getRunsForSite(site).slice(-20);
+  const labels=runs.map(r=>`${r.date.slice(5)} ${r.reactor}`);
+  const sumOf=(runs,key)=>runs.map(r=>{const s=runSummary(r);return s[key]!=null?s[key]:null;});
+  mkChart(`${site}-c-h2`,'line',{labels,datasets:[{label:'Avg H2 %',data:sumOf(runs,'h2'),borderColor:'#00B894',backgroundColor:'rgba(0,184,148,0.12)',tension:.4,pointRadius:4,pointBackgroundColor:'#00B894',spanGaps:true,fill:true,borderWidth:2.5}]},baseOpts('%','#00B894'));
+  mkChart(`${site}-c-pvol`,'bar',{labels,datasets:[{label:'Production (L)',data:sumOf(runs,'pvol'),backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:1.5,borderRadius:6,borderSkipped:false}]},baseOpts('L'));
+  mkChart(`${site}-c-volt`,'line',{labels,datasets:[{label:'Avg Voltage',data:sumOf(runs,'volt'),borderColor:'#F6A623',backgroundColor:'rgba(246,166,35,0.12)',tension:.4,pointRadius:4,pointBackgroundColor:'#F6A623',spanGaps:true,fill:true,borderWidth:2.5}]},baseOpts('V','#F6A623'));
+  mkChart(`${site}-c-curr`,'bar',{labels,datasets:[{label:'Total Current',data:sumOf(runs,'curr'),backgroundColor:'rgba(225,112,85,0.7)',borderColor:'#E17055',borderWidth:1.5,borderRadius:6,borderSkipped:false}]},baseOpts('A','#E17055'));
+}
+
+// ── COMPARE ───────────────────────────────────────────────
 const cmpSlots={eternis:['',''],sayaji:['','']};
-function runLabel(r){return`${r.date}${r.runId&&r.runId!=='-'?' - '+r.runId:''}${r.sdr&&r.sdr!=='-'?' ('+r.sdr+')':''}`;}
+function onModeChange(site){
+  const mode=gv(`${site}-cmp-mode`)||'timepoints';
+  const tpWrap=g(`${site}-cmp-tp-wrap`);
+  const allWrap=g(`${site}-cmp-allparams-wrap`);
+  if(tpWrap)tpWrap.style.display=mode==='crossday'?'flex':'none';
+  if(allWrap)allWrap.style.display=mode==='cumulative'?'none':'block';
+  renderCompare(site);
+}
 function refreshCmpSelectors(site){
   const wrap=g(`${site}-cmp-selectors`);if(!wrap)return;
-  const runs=store[site];
-  const opts=runs.length?runs.map(r=>`<option value="${r.id}">${runLabel(r)}</option>`).join(''):'<option value="">No runs yet</option>';
+  const runs=getRunsForSite(site);
+  const opts=runs.length?runs.map(r=>`<option value="${r.runId}">${r.date} — ${r.reactor} (${r.timepoints.length} pts)</option>`).join(''):'<option value="">No runs</option>';
   while(cmpSlots[site].length<2)cmpSlots[site].push('');
-  wrap.innerHTML=cmpSlots[site].map((val,i)=>`<div class="form-group" style="min-width:180px"><label>Run ${i+1}</label><select id="${site}-cmp-sel-${i}" onchange="onCmpChange('${site}',${i})"><option value="">pick a run</option>${opts}</select></div>`).join('');
+  wrap.innerHTML=cmpSlots[site].map((val,i)=>`<div class="form-group" style="min-width:200px"><label>Run ${i+1}</label><select id="${site}-cmp-sel-${i}" onchange="onCmpChange('${site}',${i})"><option value="">pick a run</option>${opts}</select></div>`).join('');
   cmpSlots[site].forEach((val,i)=>{const sel=g(`${site}-cmp-sel-${i}`);if(sel&&val)sel.value=val;});
   renderCmpPills(site);
 }
 function onCmpChange(site,idx){cmpSlots[site][idx]=gv(`${site}-cmp-sel-${idx}`);renderCmpPills(site);renderCompare(site);}
 function addCmpSlot(site){if(cmpSlots[site].length>=6){toast('Max 6 runs');return;}cmpSlots[site].push('');refreshCmpSelectors(site);}
 function clearCmp(site){cmpSlots[site]=['',''];refreshCmpSelectors(site);renderCompare(site);}
-function getSelRuns(site){return cmpSlots[site].filter(id=>id).map(id=>store[site].find(r=>String(r.id)===String(id))).filter(Boolean);}
-function renderCmpPills(site){const runs=getSelRuns(site);const wrap=g(`${site}-cmp-pills`);if(!wrap)return;wrap.innerHTML=runs.map((r,i)=>`<span class="run-pill" style="color:${RUN_COLORS[i%RUN_COLORS.length]};border-color:${RUN_COLORS[i%RUN_COLORS.length]}"><span style="width:8px;height:8px;border-radius:50%;background:${RUN_COLORS[i%RUN_COLORS.length]};display:inline-block"></span>${runLabel(r)}</span>`).join('');}
-
+function getSelRuns(site){const allRuns=getRunsForSite(site);return cmpSlots[site].filter(id=>id).map(id=>allRuns.find(r=>r.runId===id)).filter(Boolean);}
+function renderCmpPills(site){
+  const runs=getSelRuns(site);const wrap=g(`${site}-cmp-pills`);if(!wrap)return;
+  wrap.innerHTML=runs.map((r,i)=>`<span class="run-pill" style="color:${RUN_COLORS[i%RUN_COLORS.length]};border-color:${RUN_COLORS[i%RUN_COLORS.length]};background:${RUN_COLORS[i%RUN_COLORS.length]}18"><span style="width:8px;height:8px;border-radius:50%;background:${RUN_COLORS[i%RUN_COLORS.length]};display:inline-block"></span>${r.date} ${r.reactor}</span>`).join('');
+}
 function renderCompare(site){
   const runs=getSelRuns(site);
+  const mode=gv(`${site}-cmp-mode`)||'timepoints';
   const paramKey=gv(`${site}-cmp-param`)||'H2pct';
-  const yP=PARAMS.find(p=>p.key===paramKey)||PARAMS[0];
-  // Main overlay bar chart for selected param
-  mkChart(`${site}-c-cmp-main`,'bar',{
-    labels:runs.map(r=>runLabel(r)),
-    datasets:[{label:yP.label,data:runs.map(r=>r[yP.store]?parseFloat(r[yP.store]):null),backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:2,borderRadius:5}]
-  },{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed.y!=null?ctx.parsed.y.toFixed(3):'-'}${yP.unit?' ('+yP.unit+')':''}`}}},scales:{x:{ticks:{font:{size:10},maxRotation:25},grid:{color:'rgba(128,128,128,0.08)'}},y:{ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.08)'},title:{display:true,text:yP.label,font:{size:10}}}}});
+  const p=PARAMS.find(x=>x.key===paramKey)||PARAMS[0];
+  const targetTp=(gv(`${site}-cmp-tp`)||'T5').trim();
   const legEl=g(`${site}-cmp-main-leg`);
-  if(legEl)legEl.innerHTML=runs.map((r,i)=>`<span><span class="leg-dot" style="background:${RUN_COLORS[i%RUN_COLORS.length]}"></span>${runLabel(r)}</span>`).join('');
-  // Mini charts per parameter
-  const grid=g(`${site}-cmp-param-grid`);if(!grid)return;
-  if(!runs.length){grid.innerHTML='<div style="color:var(--text3);font-size:12px;padding:10px">Select runs above.</div>';return;}
-  grid.innerHTML=PARAMS.map(p=>`<div class="param-mini"><div class="param-mini-title">${p.label}${p.unit?' ('+p.unit+')':''}</div><div style="position:relative;height:120px"><canvas id="${site}-cmp-mini-${p.key}"></canvas></div></div>`).join('');
-  setTimeout(()=>{PARAMS.forEach(p=>{mkChart(`${site}-cmp-mini-${p.key}`,'bar',{labels:runs.map(r=>r.runId&&r.runId!=='-'?r.runId:r.date.slice(5)),datasets:[{label:p.label,data:runs.map(r=>r[p.store]?parseFloat(r[p.store]):null),backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:1.5,borderRadius:3}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed.y!=null?ctx.parsed.y.toFixed(2):'-'}`}}},scales:{x:{ticks:{font:{size:9},maxRotation:15},grid:{display:false}},y:{ticks:{font:{size:9},maxTicksLimit:4},grid:{color:'rgba(128,128,128,0.07)'}}}});});},30);
-}
-
-// Charts
-const baseOpts=(yLabel='')=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label||''}: ${typeof ctx.parsed.y==='number'?ctx.parsed.y.toFixed(2):ctx.parsed.y}`}}},scales:{x:{ticks:{font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:10},grid:{color:'rgba(128,128,128,0.08)'}},y:{ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.08)'},title:{display:!!yLabel,text:yLabel,font:{size:10}}}}});
-function mkChart(id,type,data,opts){if(chartRefs[id]){chartRefs[id].destroy();delete chartRefs[id];}const canvas=g(id);if(!canvas)return;chartRefs[id]=new Chart(canvas,{type,data,options:opts});}
-function refreshAllCharts(site){
-  const runs=store[site].slice(-30);const labels=runs.map(r=>r.date+(r.runId&&r.runId!=='-'?' #'+r.runId:''));
-  mkChart(`${site}-c-h2`,'line',{labels,datasets:[{label:'H2 %',data:runs.map(r=>r.h2?parseFloat(r.h2):null),borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.07)',tension:.3,pointRadius:4,spanGaps:true,fill:true}]},baseOpts('%'));
-  mkChart(`${site}-c-pvol`,'bar',{labels,datasets:[{label:'Production (L)',data:runs.map(r=>r.pvol?parseFloat(r.pvol):null),backgroundColor:'rgba(83,74,183,0.65)',borderRadius:4}]},baseOpts('L'));
-  const dual=(y1,y2)=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:10},grid:{color:'rgba(128,128,128,0.08)'}},y:{position:'left',ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.08)'},title:{display:true,text:y1,font:{size:10}}},y1:{position:'right',ticks:{font:{size:10}},grid:{drawOnChartArea:false},title:{display:true,text:y2,font:{size:10}}}}});
-  mkChart(`${site}-c-vi`,'line',{labels,datasets:[{label:'Voltage (V)',data:runs.map(r=>r.volt?parseFloat(r.volt):null),borderColor:'#EF9F27',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,yAxisID:'y'},{label:'Current (A)',data:runs.map(r=>r.curr?parseFloat(r.curr):null),borderColor:'#D85A30',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,borderDash:[5,4],yAxisID:'y1'}]},dual('V','A'));
-  mkChart(`${site}-c-phec`,'line',{labels,datasets:[{label:'pH',data:runs.map(r=>r.ph?parseFloat(r.ph):null),borderColor:'#D4537E',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,yAxisID:'y'},{label:'EC (mS/cm)',data:runs.map(r=>r.cond?parseFloat(r.cond):null),borderColor:'#639922',backgroundColor:'transparent',tension:.3,pointRadius:3,spanGaps:true,borderDash:[5,4],yAxisID:'y1'}]},dual('pH','mS/cm'));
-  renderExplorer(site);
-}
-const GRP_COLORS={'Pass':'#1D9E75','Marginal':'#EF9F27','Fail':'#E24B4A','Not done':'#888780'};
-const FEED_COLORS=['#534AB7','#D85A30','#D4537E','#378ADD','#639922','#BA7517','#1D9E75','#888780'];
-function renderExplorer(site){
-  const yKey=gv(`${site}-exp-y`)||'H2pct',xKey=gv(`${site}-exp-x`)||'date',cType=gv(`${site}-exp-type`)||'line',grp=gv(`${site}-exp-grp`)||'none';
-  const runs=store[site];const legEl=g(`${site}-exp-leg`);if(!runs.length){if(legEl)legEl.innerHTML='';return;}
-  const yP=PARAMS.find(p=>p.key===yKey)||PARAMS[0];const xP=PARAMS.find(p=>p.key===xKey);
-  const valid=runs.filter(r=>r[yP.store]!=null&&r[yP.store]!=='');
-  const getX=(r,i)=>xKey==='date'?r.date:xKey==='runIdx'?i+1:(xP?parseFloat(r[xP.store]||0):i+1);
-  if(grp==='none'){
-    const labels=valid.map((r,i)=>String(getX(r,i)));const data=cType==='scatter'?valid.map((r,i)=>({x:getX(r,i),y:parseFloat(r[yP.store])})):valid.map(r=>parseFloat(r[yP.store]));
-    mkChart(`${site}-c-exp`,cType==='scatter'?'scatter':cType,{labels:cType==='scatter'?undefined:labels,datasets:[{label:yP.label,data,borderColor:yP.color,backgroundColor:yP.color+'44',tension:.3,pointRadius:4,borderRadius:3,spanGaps:true}]},{...baseOpts(yP.label),plugins:{legend:{display:false}}});
-    if(legEl)legEl.innerHTML=`<span><span class="leg-dot" style="background:${yP.color}"></span>${yP.label}</span>`;
-  }else{
-    const gKey=grp==='feed'?'feed':'tlc';const groups={};valid.forEach((r,i)=>{const k=r[gKey]||'-';if(!groups[k])groups[k]=[];groups[k].push({r,i});});
-    const gKeys=Object.keys(groups);const allLabels=valid.map((r,i)=>String(getX(r,i)));
-    const datasets=gKeys.map((gk,gi)=>{const color=grp==='tlc'?(GRP_COLORS[gk]||'#888780'):FEED_COLORS[gi%FEED_COLORS.length];const pts=groups[gk];return{label:gk,data:cType==='scatter'?pts.map(({r,i})=>({x:getX(r,i),y:parseFloat(r[yP.store])})):pts.map(({r})=>parseFloat(r[yP.store])),borderColor:color,backgroundColor:color+'44',tension:.3,pointRadius:4,borderRadius:3,spanGaps:true};});
-    mkChart(`${site}-c-exp`,cType==='scatter'?'scatter':cType,{labels:cType==='scatter'?undefined:allLabels,datasets},{...baseOpts(yP.label),plugins:{legend:{display:false}}});
-    if(legEl)legEl.innerHTML=gKeys.map((gk,gi)=>{const color=grp==='tlc'?(GRP_COLORS[gk]||'#888780'):FEED_COLORS[gi%FEED_COLORS.length];return`<span><span class="leg-dot" style="background:${color}"></span>${gk}</span>`;}).join('');
+  const titleEl=g(`${site}-cmp-chart-title`);
+  const allWrap=g(`${site}-cmp-allparams-wrap`);
+  const legHTML=runs=>runs.map((r,i)=>`<span><span class="leg-dot" style="background:${RUN_COLORS[i%RUN_COLORS.length]}"></span>${r.date} ${r.reactor}</span>`).join('');
+  if(!runs.length){mkChart(`${site}-c-cmp-main`,'bar',{labels:[],datasets:[]},baseOpts(''));if(legEl)legEl.innerHTML='';const grid=g(`${site}-cmp-param-grid`);if(grid)grid.innerHTML='<div style="color:var(--text3);font-size:12px;padding:10px">Select runs above.</div>';return;}
+  if(mode==='timepoints'){
+    if(titleEl)titleEl.textContent=`${p.label} — T0 to Tend — per run`;
+    if(allWrap)allWrap.style.display='block';
+    const longest=runs.reduce((a,b)=>a.timepoints.length>b.timepoints.length?a:b);
+    const labels=longest.timepoints.slice().sort((a,b)=>a.tpIdx-b.tpIdx).map(t=>t.tp);
+    const datasets=runs.map((run,i)=>{const sorted=run.timepoints.slice().sort((a,b)=>a.tpIdx-b.tpIdx);return{label:`${run.date} ${run.reactor}`,data:sorted.map(t=>t[p.store]?parseFloat(t[p.store]):null),borderColor:RUN_COLORS[i%RUN_COLORS.length],backgroundColor:RUN_COLORS[i%RUN_COLORS.length]+'22',tension:.4,pointRadius:4,pointBackgroundColor:RUN_COLORS[i%RUN_COLORS.length],spanGaps:true,fill:false,borderWidth:2.5};});
+    mkChart(`${site}-c-cmp-main`,'line',{labels,datasets},{...baseOpts(p.label,p.color),plugins:{legend:{display:false}}});
+    if(legEl)legEl.innerHTML=legHTML(runs);
+    renderCmpParamGrid(site,runs,'timepoints');
+  } else if(mode==='crossday'){
+    if(titleEl)titleEl.textContent=`${p.label} at ${targetTp} — across runs`;
+    if(allWrap)allWrap.style.display='block';
+    const vals=runs.map(run=>{const tp=run.timepoints.find(t=>t.tp.toUpperCase()===targetTp.toUpperCase());return tp&&tp[p.store]?parseFloat(tp[p.store]):null;});
+    mkChart(`${site}-c-cmp-main`,'bar',{labels:runs.map(r=>`${r.date} ${r.reactor}`),datasets:[{label:`${p.label} at ${targetTp}`,data:vals,backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:2,borderRadius:8,borderSkipped:false}]},{...baseOpts(p.label),plugins:{legend:{display:false}}});
+    if(legEl)legEl.innerHTML=legHTML(runs);
+    renderCmpParamGrid(site,runs,'crossday',targetTp);
+  } else {
+    if(titleEl)titleEl.textContent=`${p.label} — ${p.cumul?'total':'avg'} per run`;
+    if(allWrap)allWrap.style.display='none';
+    const vals=runs.map(run=>runSummary(run)[p.store]);
+    mkChart(`${site}-c-cmp-main`,'bar',{labels:runs.map(r=>`${r.date} ${r.reactor}`),datasets:[{label:p.label,data:vals,backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:2,borderRadius:8,borderSkipped:false}]},{...baseOpts(`${p.label} (${p.cumul?'total':'avg'})`),plugins:{legend:{display:false}}});
+    if(legEl)legEl.innerHTML=legHTML(runs);
   }
+}
+function renderCmpParamGrid(site,runs,mode,targetTp){
+  const grid=g(`${site}-cmp-param-grid`);if(!grid)return;
+  grid.innerHTML=PARAMS.map(p=>`<div class="param-mini"><div class="param-mini-title">${p.label}${p.unit?' ('+p.unit+')':''}</div><div style="position:relative;height:110px"><canvas id="${site}-cmp-mini-${p.key}"></canvas></div></div>`).join('');
+  setTimeout(()=>{
+    PARAMS.forEach(p=>{
+      if(mode==='timepoints'){
+        const longest=runs.reduce((a,b)=>a.timepoints.length>b.timepoints.length?a:b);
+        const labels=longest.timepoints.slice().sort((a,b)=>a.tpIdx-b.tpIdx).map(t=>t.tp);
+        const datasets=runs.map((run,i)=>{const sorted=run.timepoints.slice().sort((a,b)=>a.tpIdx-b.tpIdx);return{label:`${run.date} ${run.reactor}`,data:sorted.map(t=>t[p.store]?parseFloat(t[p.store]):null),borderColor:RUN_COLORS[i%RUN_COLORS.length],backgroundColor:'transparent',tension:.4,pointRadius:2,spanGaps:true,borderWidth:2};});
+        mkChart(`${site}-cmp-mini-${p.key}`,'line',{labels,datasets},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:8},maxRotation:0,maxTicksLimit:6},grid:{display:false}},y:{ticks:{font:{size:8},maxTicksLimit:4},grid:{color:'rgba(108,92,231,0.06)'}}}});
+      } else {
+        const data=runs.map(run=>{const tp=run.timepoints.find(t=>t.tp.toUpperCase()===(targetTp||'T0').toUpperCase());return tp&&tp[p.store]?parseFloat(tp[p.store]):null;});
+        mkChart(`${site}-cmp-mini-${p.key}`,'bar',{labels:runs.map(r=>`${r.date.slice(5)} ${r.reactor}`),datasets:[{label:p.label,data,backgroundColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]+'bb'),borderColor:runs.map((_,i)=>RUN_COLORS[i%RUN_COLORS.length]),borderWidth:1.5,borderRadius:4,borderSkipped:false}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:8},maxRotation:15},grid:{display:false}},y:{ticks:{font:{size:8},maxTicksLimit:4},grid:{color:'rgba(108,92,231,0.06)'}}}});
+      }
+    });
+  },30);
 }
 
 function tick(){g('clock').textContent=new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
-SITES.forEach(buildPanel);loadConfig();tick();setInterval(tick,30000);
+
+SITES.forEach(buildPanel);
+// sync site tabs across panels
+document.querySelectorAll('.site-tab').forEach((t,i)=>{t.addEventListener('click',()=>{switchSite(SITES[i]);document.querySelectorAll('.sidebar-item')[i]&&setNav(document.querySelectorAll('.sidebar-item')[i]);});});
+loadConfig();tick();setInterval(tick,30000);
 </script>
 </body>
 </html>
